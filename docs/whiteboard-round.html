@@ -1,0 +1,440 @@
+<title>Whiteboard Round</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+  :root{
+    --paper:#F2F1EC; --surface:#FBFAF7; --surface-2:#E9E7E0; --code:#ECEAE3;
+    --ink:#15171B; --ink-2:#545A64; --ink-3:#7B828D;
+    --rule:#DCD9D1; --rule-2:#C6C2B7;
+    --accent:#18477E; --accent-soft:#E2E9F3;
+    --crit:#A31D11; --crit-soft:#F6E2DF;
+    --warn:#84560A; --warn-soft:#F5E9CF;
+    --safe:#0F6743; --safe-soft:#DBECE3;
+    --dis:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0F1115; --surface:#171A1F; --surface-2:#1E2228; --code:#1B1F25;
+      --ink:#EAE8E3; --ink-2:#A7ADB7; --ink-3:#7C838E;
+      --rule:#282C33; --rule-2:#393E47;
+      --accent:#85AEE1; --accent-soft:#192533;
+      --crit:#EB8476; --crit-soft:#2D1917;
+      --warn:#E0B560; --warn-soft:#2A2214;
+      --safe:#72C29A; --safe-soft:#14261D;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0F1115; --surface:#171A1F; --surface-2:#1E2228; --code:#1B1F25;
+    --ink:#EAE8E3; --ink-2:#A7ADB7; --ink-3:#7C838E;
+    --rule:#282C33; --rule-2:#393E47;
+    --accent:#85AEE1; --accent-soft:#192533;
+    --crit:#EB8476; --crit-soft:#2D1917;
+    --warn:#E0B560; --warn-soft:#2A2214;
+    --safe:#72C29A; --safe-soft:#14261D;
+  }
+
+  *{box-sizing:border-box}
+  body{background:var(--paper); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.58; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px; margin:0 auto; padding-inline:20px; padding-block:0 80px}
+
+  header.mast{padding-block:44px 24px; border-bottom:2px solid var(--ink)}
+  .eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin:0 0 14px}
+  h1{font-family:var(--dis); font-weight:700; font-size:clamp(33px,6.4vw,52px); line-height:1.02; letter-spacing:-.025em; margin:0 0 14px; text-wrap:balance}
+  .stand{font-size:clamp(17px,2.3vw,19.5px); color:var(--ink-2); margin:0; max-width:62ch}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; font-family:var(--mono); font-size:11.5px}
+  .meta span{border:1px solid var(--rule-2); background:var(--surface); border-radius:2px; padding:3px 8px; color:var(--ink-2)}
+
+  section{padding-block:44px; border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:none}
+  .sh{display:flex; align-items:baseline; gap:12px; margin-bottom:6px; flex-wrap:wrap}
+  .sh .n{font-family:var(--mono); font-size:12px; color:var(--accent); padding-top:3px}
+  h2{font-family:var(--dis); font-weight:700; font-size:clamp(24px,3.8vw,32px); letter-spacing:-.02em; margin:0; line-height:1.12; text-wrap:balance}
+  .sub{color:var(--ink-2); margin:0 0 26px; max-width:66ch; font-size:16.5px}
+  h3{font-family:var(--dis); font-weight:600; font-size:19px; margin:32px 0 12px; letter-spacing:-.01em}
+  p{margin:0 0 14px; max-width:68ch}
+  ul{margin:0 0 14px; padding-left:21px; max-width:68ch}
+  li{margin-bottom:7px}
+  li::marker{color:var(--ink-3)}
+  strong{font-weight:600}
+  a{color:var(--accent)}
+  code{font-family:var(--mono); font-size:.86em; background:var(--surface-2); padding:1px 5px; border-radius:2px}
+
+  pre{
+    font-family:var(--mono); font-size:13.5px; line-height:1.6; background:var(--code);
+    border:1px solid var(--rule); padding:14px 16px; overflow-x:auto; margin:0 0 16px; border-radius:3px;
+  }
+  pre code{background:none; padding:0; font-size:inherit}
+
+  /* find-out checklist */
+  .find{border-top:1px solid var(--rule)}
+  .fitem{display:grid; grid-template-columns:1fr; gap:3px 20px; padding:14px 0; border-bottom:1px solid var(--rule)}
+  @media (min-width:720px){.fitem{grid-template-columns:230px minmax(0,1fr)}}
+  .fitem .where{font-family:var(--mono); font-size:13.5px; color:var(--accent); word-break:break-word}
+  .fitem .what{margin:0; font-size:16.5px; color:var(--ink-2)}
+  .fitem .what b{color:var(--ink); font-weight:600}
+
+  /* Q&A */
+  .qa{padding:22px 0; border-bottom:1px solid var(--rule)}
+  .q{font-family:var(--dis); font-weight:600; font-size:17.5px; line-height:1.35; margin:0 0 11px; display:flex; gap:11px; max-width:70ch}
+  .qn{font-family:var(--mono); font-weight:400; font-size:12px; color:var(--accent); padding-top:4px; flex:none}
+  .a{border-left:2px solid var(--rule-2); padding-left:16px}
+  .a p{font-size:16.5px; margin:0 0 11px}
+  .a p:last-child{margin:0}
+  .a ul{font-size:16.5px}
+  .say{
+    font-family:var(--dis); font-size:16.5px; line-height:1.5; background:var(--surface);
+    border:1px solid var(--rule-2); border-left:3px solid var(--safe);
+    padding:13px 16px; margin:0 0 12px; border-radius:0 3px 3px 0;
+  }
+  .say .tag{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--safe); margin-bottom:6px}
+  .slot{background:var(--warn-soft); color:var(--warn); font-family:var(--mono); font-size:.85em; padding:1px 6px; border-radius:2px; white-space:nowrap}
+
+  .note{background:var(--warn-soft); border:1px solid var(--warn); padding:16px 18px; margin:0 0 18px; border-radius:3px; max-width:68ch}
+  .note .lbl{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--warn); display:block; margin-bottom:7px}
+  .note p{margin:0 0 10px; font-size:16px}
+  .note p:last-child{margin:0}
+  .danger{background:var(--crit-soft); border-color:var(--crit)}
+  .danger .lbl{color:var(--crit)}
+
+  .card{border:1px solid var(--rule-2); border-top:3px solid var(--accent); background:var(--surface); padding:19px 20px; margin:0 0 16px}
+  .card h4{font-family:var(--dis); font-weight:700; font-size:17.5px; margin:0 0 8px; letter-spacing:-.012em}
+  .card p{margin:0 0 10px; font-size:16px; color:var(--ink-2)}
+  .card p:last-child{margin:0}
+
+  /* verify list */
+  .verify{list-style:none; padding:0; counter-reset:v; max-width:70ch}
+  .verify li{
+    counter-increment:v; display:grid; grid-template-columns:28px 1fr; gap:13px;
+    padding:15px 0; border-bottom:1px solid var(--rule); margin:0;
+  }
+  .verify li::before{content:counter(v); font-family:var(--mono); font-size:12px; color:var(--crit); padding-top:5px}
+  .verify h4{font-family:var(--dis); font-weight:600; font-size:17px; margin:0 0 5px}
+  .verify p{margin:0 0 8px; font-size:16px; color:var(--ink-2)}
+  .verify p:last-child{margin:0}
+
+  footer{padding-block:32px 0; color:var(--ink-3); font-size:15px}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow">Technical Q&amp;A prep · Surakhsha · fourth of four</p>
+    <h1>Whiteboard Round</h1>
+    <p class="stand">What the jury asks about your code, and how to answer it. Most of these don't depend on
+      which libraries you picked — so you can rehearse them before you've even looked.</p>
+    <div class="meta">
+      <span>16 questions</span>
+      <span>5 things to verify</span>
+      <span>Fill-in slots marked</span>
+    </div>
+  </header>
+
+  <!-- ===== 01 ===== -->
+  <section id="find">
+    <div class="sh"><span class="n">01</span><h2>First, find out what you built</h2></div>
+    <p class="sub">Do this before anything else. It takes two minutes in Replit and it replaces every guess
+      below with a fact. Anywhere you see a <span class="slot">slot</span> marker later, this is where you
+      fill it.</p>
+
+    <dl class="find">
+      <div class="fitem">
+        <span class="where">package.json</span>
+        <p class="what">Open it and read <b>dependencies</b>. That list <b>is</b> your stack — there is no
+          other source of truth. Look for <code>react</code>, <code>next</code>, <code>vite</code>,
+          <code>express</code>, and a database client.</p>
+      </div>
+      <div class="fitem">
+        <span class="where">Folder layout</span>
+        <p class="what"><code>client/</code> and <code>server/</code> side by side means a separate React
+          frontend and Express backend. An <code>app/</code> or <code>pages/</code> folder means
+          <b>Next.js</b>, where frontend and backend live in one project.</p>
+      </div>
+      <div class="fitem">
+        <span class="where">schema.ts · schema.prisma · migrations/</span>
+        <p class="what">Your actual tables and columns. Screenshot this — if a judge asks for your data model,
+          showing it beats describing it.</p>
+      </div>
+      <div class="fitem">
+        <span class="where">Secrets tab → DATABASE_URL</span>
+        <p class="what">Starts with <code>postgres://</code> → PostgreSQL (on Replit, usually Neon).
+          <code>mongodb+srv://</code> → MongoDB. <code>file:</code> or a <code>.db</code> file → SQLite.</p>
+      </div>
+      <div class="fitem">
+        <span class="where">Search: bcrypt · argon2 · scrypt</span>
+        <p class="what">How passwords are stored. <b>If none of these appear anywhere, read section 04 before
+          you demo.</b></p>
+      </div>
+      <div class="fitem">
+        <span class="where">Search: jsonwebtoken · express-session · cookie</span>
+        <p class="what">How the app remembers you're logged in — a JWT token, or a server session. Either is
+          fine; you just need to know which one you have.</p>
+      </div>
+    </dl>
+
+    <div class="note">
+      <span class="lbl">An inference, not a fact</span>
+      <p>From the screenshots alone — the Replit badge, the <code>/login</code> <code>/training</code>
+        <code>/module/1</code> routes, the card styling — the most likely build is <strong>React with
+        TypeScript on the frontend, an Express backend, Postgres via an ORM, and Tailwind for
+        styling</strong>. That is Replit's common full-stack shape, not something I verified.</p>
+      <p>One clue worth chasing: you have a <strong>Vercel</strong> deployment as well as a Replit one. A
+        plain Express server doesn't run on Vercel without adaptation, so either the Vercel build is
+        frontend-only, or the project is Next.js. Find out which — a judge who notices two URLs will ask.</p>
+    </div>
+  </section>
+
+  <!-- ===== 02 ===== -->
+  <section id="agnostic">
+    <div class="sh"><span class="n">02</span><h2>Answers that don't depend on your stack</h2></div>
+    <p class="sub">Roughly four out of five technical questions are about architecture, data flow, security
+      and scale — not about which library you imported. Rehearse these now.</p>
+
+    <div class="qa"><p class="q"><span class="qn">Q1</span>What's your tech stack?</p><div class="a">
+      <p>The opener. Answer in a fixed order — frontend, backend, database, hosting — and stop. Rambling here
+        sets the tone for everything after.</p>
+      <div class="say"><span class="tag">Say</span>
+        <span class="slot">React</span> on the frontend, <span class="slot">Express</span> on the backend,
+        <span class="slot">Postgres</span> for the database, deployed on <span class="slot">Replit</span>.
+        The frontend talks to the backend over a REST API; it never touches the database directly.</div>
+      <p>That last clause is the one that matters — it tells them you understand the boundary, not just the
+        names.</p>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q2</span>Walk me through what happens when a worker logs in.</p><div class="a">
+      <p>The single most common technical question in any hackathon. Five steps, no more:</p>
+      <ul>
+        <li>Frontend sends the phone number and password to <code>POST /api/login</code>.</li>
+        <li>Backend looks up that phone number in the <code>users</code> table.</li>
+        <li>It hashes what was typed and compares it against the stored hash — the real password was never
+          stored.</li>
+        <li>On a match it issues a session token; on a mismatch it returns an error.</li>
+        <li>Frontend stores the token and redirects to the training desk. Every later request carries that
+          token.</li>
+      </ul>
+      <p>Being able to say "the real password was never stored" in step 3 is worth more than the other four
+        steps combined.</p>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q3</span>How are passwords stored?</p><div class="a">
+      <p>They will ask. The only correct answer is that they're <strong>hashed</strong> — run through a
+        one-way function so even you can't read them — using bcrypt, argon2 or scrypt, with a salt.</p>
+      <p>"Encrypted" is the wrong word and a security-minded judge will catch it: encryption is reversible,
+        hashing isn't. You want hashing.</p>
+      <div class="say"><span class="tag">Say</span>
+        Hashed with <span class="slot">bcrypt</span> and a per-user salt. We never store or transmit the
+        plaintext, and we can't recover it — a forgotten password has to be reset, not looked up.</div>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q4</span>Show me your database design.</p><div class="a">
+      <p>Name the tables and the relationships between them. From your screens you have roughly five:</p>
+      <pre><code>users         id, name, phone, password_hash, language
+modules       id, title, category, duration, description
+steps         id, module_id → modules.id, order, instruction, expected
+progress      user_id → users.id, module_id → modules.id, percent, completed
+certificates  id, user_id → users.id, module_id, issued_at, code</code></pre>
+      <p>The arrows are the point. "A worker has many progress rows, one per module" shows you understand
+        relational design; listing table names doesn't.</p>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q5</span>How do you stop a worker faking his own completion?</p><div class="a">
+      <p>The right principle: <strong>the browser reports what happened, the server decides what it means.</strong>
+        The phone sends raw events — which step, what was tapped, how long it took. The server applies the
+        rubric and writes the score. Nothing the worker's device claims is taken at face value.</p>
+      <div class="note"><span class="lbl">Check this one honestly</span>
+        <p>If your current build calculates the percentage in the browser and sends the finished number to
+          the server, say so plainly: <em>"Right now scoring runs client-side, which we know is spoofable —
+          moving it server-side is the next thing on our list."</em> That answer scores well. Claiming it's
+          server-side when it isn't, in front of a judge who opens DevTools, does not.</p>
+      </div>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q6</span>How does certificate verification work?</p><div class="a">
+      <p>Know the difference between the two designs, because it decides whether "offline" is true:</p>
+      <ul>
+        <li><strong>Lookup:</strong> the QR holds a code, the verifier sends it to your server, the server
+          checks the database. Simple — but it <em>needs a network</em>.</li>
+        <li><strong>Signature:</strong> the QR holds the certificate data plus a cryptographic signature. The
+          verifier app carries the public key and checks the maths locally. <em>Works with the radio off.</em></li>
+      </ul>
+      <p>The second is what the pitch claims. If you've built the first, the honest framing is: "Today it's a
+        server lookup. The design is a signed payload verified offline, which is the same pattern India used
+        for vaccination certificates — that's our next build."</p>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q7</span>How does the camera step actually work?</p><div class="a">
+      <p>Your module screen says "Practice with camera". In a browser that means <code>getUserMedia</code> —
+        you get the live camera feed and draw your interface over it. That is <strong>camera-overlay AR</strong>.</p>
+      <p>It is <em>not</em> ARCore, and it has no plane detection or spatial tracking. Don't use the word
+        ARCore unless you've imported it.</p>
+      <div class="say"><span class="tag">Say</span>
+        Browser camera with an interactive overlay. We chose it deliberately — it needs no ARCore
+        certification, so it runs on every phone rather than only on Google's allow-list.</div>
+      <p>Framed that way, the simpler technology becomes an accessibility decision instead of a limitation.
+        Which, for this problem statement, it genuinely is.</p>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q8</span>Does it work offline?</p><div class="a">
+      <p>A normal web app does not. Loading a page requires the network unless you've added a
+        <strong>service worker</strong> — a script the browser keeps that serves cached files when there's no
+        signal — plus <strong>IndexedDB</strong> to store attempts locally and sync them later.</p>
+      <p>If you haven't built that yet, this is the highest-value thing you can add before the finale, because
+        offline is named in the problem statement and it's a demo beat in your script. Until it exists, don't
+        claim it.</p>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q9</span>What if ten thousand workers use it at once?</p><div class="a">
+      <p>Answer with the actual bottleneck rather than buzzwords. Ten thousand users is genuinely small — a
+        single Postgres instance handles it without effort. Your real constraints are:</p>
+      <ul>
+        <li><strong>Database connections</strong> — you pool them rather than opening one per request.</li>
+        <li><strong>Asset delivery</strong> — images, audio and any 3D content, which is where the bandwidth
+          actually goes. That's a CDN's job, not the server's.</li>
+        <li><strong>Statelessness</strong> — because the API keeps no state in memory, you scale by running
+          more copies behind a load balancer.</li>
+      </ul>
+      <p>Naming asset delivery as the bottleneck instead of "we'll add more servers" is what separates a real
+        answer from a memorised one.</p>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q10</span>Is it secure?</p><div class="a">
+      <p>Four concrete things, not the word "secure":</p>
+      <ul>
+        <li><strong>SQL injection</strong> — prevented by parameterised queries, which your ORM does by
+          default. Know that it's the ORM doing it.</li>
+        <li><strong>Authorisation on every endpoint</strong> — not just the login. A common bug is that
+          <code>/api/me</code> works without a token, which means anyone can read anyone's data.</li>
+        <li><strong>Secrets in environment variables</strong>, never committed in code.</li>
+        <li><strong>Rate limiting</strong> on login so a phone number can't be brute-forced.</li>
+      </ul>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q11</span>How do the languages work?</p><div class="a">
+      <p>Mechanically it's small and you should say so confidently: a <code>language</code> column on the
+        user, and a lookup table of strings per language. The frontend asks the backend which language, then
+        picks the matching strings.</p>
+      <p>Then pivot to the part that's actually hard, because this is where your research shows:</p>
+      <div class="say"><span class="tag">Say</span>
+        The engineering is trivial — a column and a string table. The hard part is content: there's no
+        production text-to-speech for Santali, and around half of Santali speakers don't read Ol Chiki. So
+        the real work is recorded human audio, not translation strings.</div>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q12</span>Why a web app rather than a native Android app?</p><div class="a">
+      <p>You have a good answer, but give the honest one first: you built for the web because it ships faster
+        and updates instantly with no reinstall, and because it runs on any phone regardless of Android
+        version or ARCore support.</p>
+      <p>Then close the gap they're probing at: a web app can be packaged into a real installable APK with
+        <strong>Capacitor</strong> or a <strong>Trusted Web Activity</strong> — no rewrite. If you can do that
+        before the finale, do it, because the problem statement asks for an APK by name and handing over a
+        file answers the question better than explaining it.</p>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q13</span>What was the hardest technical problem you solved?</p><div class="a">
+      <p>Have one specific answer ready and rehearsed. "Connecting the frontend to the backend" is not an
+        answer — it's what every web app does.</p>
+      <p>Good shapes: a real bug you diagnosed and fixed, a decision where you picked between two approaches
+        and can explain the trade-off, or something that broke under a condition you didn't expect. Specific
+        beats impressive.</p>
+    </div></div>
+
+    <div class="qa"><p class="q"><span class="qn">Q14</span>What did you build, and what came from a library?</p><div class="a">
+      <p>Answer it straight. Nobody expects you to have written authentication or a database driver from
+        scratch, and pretending otherwise is the fastest way to fail the follow-up question.</p>
+      <p>What's <em>yours</em> is the module and step data model, the scoring rubric, the training content,
+        the language architecture and the certificate flow. That's the part worth defending.</p>
+    </div></div>
+  </section>
+
+  <!-- ===== 03 ===== -->
+  <section id="ai">
+    <div class="sh"><span class="n">03</span><h2>"Did you write this, or did AI?"</h2></div>
+    <p class="sub">Prepare this one properly. Your deployed page carries a "Made with Replit" badge, which
+      means a judge can see it before they ask — and some will ask precisely because they saw it.</p>
+
+    <div class="card">
+      <h4>Answer it directly, then prove the understanding</h4>
+      <p>Denying it is the only losing move. AI-assisted development is normal, and most panels are more
+        interested in whether you understand what you shipped than in how fast you typed it.</p>
+      <div class="say"><span class="tag">Say</span>
+        We used AI assistance to build it, yes — it let a small team ship two working modules instead of one
+        half-finished screen. Ask me about any part of it and I'll walk you through what it does and why it's
+        built that way.</div>
+      <p>Then be able to actually do that. The invitation only works if the follow-up goes well, so before
+        the finale each of you should be able to open any file in the project and explain what it does in
+        plain language.</p>
+    </div>
+
+    <div class="note">
+      <span class="lbl">Two practical moves</span>
+      <p><strong>Remove the badge for the demo</strong> if your plan allows it — not to hide anything, but
+        because it's the first thing on screen and it frames the conversation before you do. Answer the
+        question when it's asked, not by default.</p>
+      <p><strong>Rehearse a file walk-through.</strong> Have a teammate open a random file and ask you to
+        explain it, five times. This is the single most effective preparation for this question, and almost
+        no team does it.</p>
+    </div>
+  </section>
+
+  <!-- ===== 04 ===== -->
+  <section id="verify">
+    <div class="sh"><span class="n">04</span><h2>Five things to check before you demo</h2></div>
+    <p class="sub">Each of these is something that could be actively broken right now, and each is something a
+      curious judge can find in under a minute.</p>
+
+    <ol class="verify">
+      <li><div>
+        <h4>Are passwords hashed?</h4>
+        <p>Search the project for <code>bcrypt</code>, <code>argon2</code> or <code>scrypt</code>. If nothing
+          turns up, passwords may be stored as plaintext — which is a round-ending finding if a judge asks to
+          see a row in the users table. Fixing it is one library and about ten lines.</p>
+      </div></li>
+      <li><div>
+        <h4>Is every API endpoint authenticated?</h4>
+        <p>Log out, then paste <code>/api/me</code> or similar straight into the address bar. If it returns
+          data without a token, anyone can read any worker's records. Common in fast-built apps and easy to
+          test in fifteen seconds.</p>
+      </div></li>
+      <li><div>
+        <h4>Is scoring done on the server?</h4>
+        <p>If the browser computes the percentage and posts it, a worker could post 100%. Know which one you
+          have before someone asks — the honest answer is fine, the wrong confident answer isn't.</p>
+      </div></li>
+      <li><div>
+        <h4>That registration error.</h4>
+        <p>Your register screenshot shows <em>"We could not confirm those details. Please try again."</em> If
+          sign-up is broken, a judge who tries to create an account during the demo will hit it. Either fix
+          it or have a pre-made account ready and never touch the register screen.</p>
+      </div></li>
+      <li><div>
+        <h4>Which URL is the demo?</h4>
+        <p>Your Vercel and Replit deployments are showing different states. Pick one, test it on the venue's
+          network, and write it on a card. Demoing the stale deployment is a common and entirely avoidable
+          way to lose a round.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <!-- ===== 05 ===== -->
+  <section id="routing">
+    <div class="sh"><span class="n">05</span><h2>Who answers</h2></div>
+    <p class="sub">As team lead, your job in this round is routing, not answering everything.</p>
+    <p>Send <strong>Q1 to Q4</strong> and <strong>Q9 to Q11</strong> to whoever wrote the backend — they're
+      questions with exact answers, and hesitating on your own schema reads worse than delegating it. Take
+      <strong>Q5, Q6, Q8, Q12 and section 03</strong> yourself: those are judgement calls about what the
+      product is and what it honestly does yet, which is a lead's answer to give.</p>
+    <p>And keep the rule from the pitch script: if you don't know, say so and say how you'd find out. In a
+      technical round that answer is respected. A confident wrong answer, from anyone on the team, is the
+      one thing that can't be recovered.</p>
+  </section>
+
+  <footer>
+    <p>Fourth of four, with the <em>Pit-Top Pitch Playbook</em>, the <em>Eleventh Day Pitch Script</em> and
+      the <em>Coalface Briefing</em>. The stack details here are marked as inference because the deployed app
+      wasn't reachable from where this was written — section 01 replaces every guess with a fact in about two
+      minutes.</p>
+  </footer>
+</div>
