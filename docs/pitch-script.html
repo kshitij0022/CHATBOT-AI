@@ -1,0 +1,605 @@
+<title>Eleventh Day Pitch Script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<style>
+  :root{
+    --paper:#F2F1EC; --surface:#FBFAF7; --surface-2:#E9E7E0;
+    --ink:#15171B; --ink-2:#545A64; --ink-3:#7B828D;
+    --rule:#DCD9D1; --rule-2:#C6C2B7;
+    --accent:#18477E; --accent-soft:#E2E9F3;
+    --crit:#A31D11; --crit-soft:#F6E2DF;
+    --warn:#84560A; --warn-soft:#F5E9CF;
+    --safe:#0F6743; --safe-soft:#DBECE3;
+    --say:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --note:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0F1115; --surface:#171A1F; --surface-2:#1E2228;
+      --ink:#EAE8E3; --ink-2:#A7ADB7; --ink-3:#7C838E;
+      --rule:#282C33; --rule-2:#393E47;
+      --accent:#85AEE1; --accent-soft:#192533;
+      --crit:#EB8476; --crit-soft:#2D1917;
+      --warn:#E0B560; --warn-soft:#2A2214;
+      --safe:#72C29A; --safe-soft:#14261D;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0F1115; --surface:#171A1F; --surface-2:#1E2228;
+    --ink:#EAE8E3; --ink-2:#A7ADB7; --ink-3:#7C838E;
+    --rule:#282C33; --rule-2:#393E47;
+    --accent:#85AEE1; --accent-soft:#192533;
+    --crit:#EB8476; --crit-soft:#2D1917;
+    --warn:#E0B560; --warn-soft:#2A2214;
+    --safe:#72C29A; --safe-soft:#14261D;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--note); font-size:18px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding-inline:20px; padding-block:0 80px}
+
+  /* ---------- masthead ---------- */
+  header.mast{padding-block:44px 24px; border-bottom:2px solid var(--ink)}
+  .eyebrow{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--ink-3); margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--say); font-weight:700; font-size:clamp(33px,6.4vw,52px);
+    line-height:1.02; letter-spacing:-.025em; margin:0 0 14px; text-wrap:balance;
+  }
+  .stand{font-size:clamp(17px,2.3vw,19.5px); color:var(--ink-2); margin:0; max-width:60ch}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; font-family:var(--mono); font-size:11.5px}
+  .meta span{border:1px solid var(--rule-2); background:var(--surface); border-radius:2px; padding:3px 8px; color:var(--ink-2)}
+
+  /* ---------- legend ---------- */
+  .legend{
+    display:grid; gap:10px 22px; grid-template-columns:1fr;
+    background:var(--surface); border:1px solid var(--rule);
+    padding:18px 20px; margin:28px 0 0; border-radius:3px;
+  }
+  @media (min-width:620px){.legend{grid-template-columns:1fr 1fr}}
+  .legend div{display:flex; gap:11px; align-items:baseline; font-size:15.5px; color:var(--ink-2)}
+  .legend .k{font-family:var(--mono); font-size:12.5px; color:var(--accent); flex:none; min-width:52px}
+
+  /* ---------- sections ---------- */
+  section{padding-block:44px; border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:none}
+  .sh{display:flex; align-items:baseline; gap:12px; margin-bottom:6px; flex-wrap:wrap}
+  .sh .n{font-family:var(--mono); font-size:12px; color:var(--accent); padding-top:3px}
+  h2{
+    font-family:var(--say); font-weight:700; font-size:clamp(24px,3.8vw,32px);
+    letter-spacing:-.02em; margin:0; line-height:1.12; text-wrap:balance;
+  }
+  .sub{color:var(--ink-2); margin:0 0 28px; max-width:64ch; font-size:17px}
+  h3{font-family:var(--say); font-weight:600; font-size:19px; margin:32px 0 10px; letter-spacing:-.01em}
+  p{margin:0 0 14px; max-width:66ch}
+  ul{margin:0 0 14px; padding-left:21px; max-width:66ch}
+  li{margin-bottom:8px}
+  li::marker{color:var(--ink-3)}
+  strong{font-weight:600}
+  a{color:var(--accent)}
+
+  /* ---------- the beat ---------- */
+  .beat{
+    display:grid; grid-template-columns:1fr; gap:10px 24px;
+    padding:26px 0; border-top:1px solid var(--rule);
+  }
+  .beat:last-of-type{border-bottom:1px solid var(--rule)}
+  @media (min-width:760px){.beat{grid-template-columns:118px minmax(0,1fr)}}
+
+  .rail{display:flex; flex-direction:column; gap:3px; padding-top:4px}
+  .tc{
+    font-family:var(--mono); font-size:15px; color:var(--accent);
+    font-variant-numeric:tabular-nums; letter-spacing:-.02em; font-weight:500;
+  }
+  .dur{font-family:var(--mono); font-size:11.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .beat-title{
+    font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-3); margin:0 0 12px;
+  }
+
+  /* spoken lines — autocue */
+  .line{
+    font-family:var(--say); font-weight:400; font-size:clamp(19px,2.7vw,23px);
+    line-height:1.45; letter-spacing:-.012em; color:var(--ink);
+    margin:0 0 15px; max-width:34ch;
+  }
+  @media (min-width:760px){.line{max-width:38ch}}
+  .line:last-child{margin-bottom:0}
+  .st{font-weight:700; border-bottom:2px solid var(--accent); padding-bottom:1px}
+  .bm{color:var(--accent); font-family:var(--mono); font-size:.78em; opacity:.75; padding:0 2px}
+
+  /* stage direction */
+  .dir{
+    font-family:var(--mono); font-size:13px; line-height:1.5; color:var(--ink-2);
+    background:var(--surface-2); border-left:2px solid var(--rule-2);
+    padding:9px 13px; margin:0 0 16px; max-width:52ch; border-radius:0 2px 2px 0;
+  }
+  .dir.key{border-left-color:var(--crit); background:var(--crit-soft); color:var(--crit)}
+
+  /* ---------- callouts ---------- */
+  .note{
+    background:var(--warn-soft); border:1px solid var(--warn);
+    padding:17px 19px; margin:0 0 20px; border-radius:3px; max-width:66ch;
+  }
+  .note .lbl{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--warn); display:block; margin-bottom:7px;
+  }
+  .note p{margin:0 0 10px; font-size:16.5px}
+  .note p:last-child{margin:0}
+
+  .rule-card{
+    border:1px solid var(--rule-2); border-top:3px solid var(--accent);
+    background:var(--surface); padding:20px 21px; margin:0 0 16px;
+  }
+  .rule-card h4{
+    font-family:var(--say); font-weight:700; font-size:18px; margin:0 0 8px; letter-spacing:-.012em;
+  }
+  .rule-card p{margin:0 0 10px; font-size:16.5px; color:var(--ink-2)}
+  .rule-card p:last-child{margin:0}
+
+  /* ---------- roles ---------- */
+  .roles{display:grid; gap:14px; grid-template-columns:1fr}
+  @media (min-width:680px){.roles{grid-template-columns:1fr 1fr}}
+  .role{background:var(--surface); border:1px solid var(--rule); padding:18px 19px}
+  .role .who{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 6px;
+  }
+  .role h4{font-family:var(--say); font-weight:600; font-size:17px; margin:0 0 8px}
+  .role p{margin:0; font-size:16px; color:var(--ink-2); max-width:none}
+  .role.lead{border-color:var(--accent); border-left-width:3px}
+
+  /* ---------- handoff table ---------- */
+  .scroller{overflow-x:auto; border:1px solid var(--rule); background:var(--surface); margin:0 0 18px}
+  table{border-collapse:collapse; width:100%; min-width:560px; font-size:16px}
+  th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink-3); font-weight:500; background:var(--surface-2);
+  }
+  tr:last-child td{border-bottom:none}
+  td.w{font-family:var(--say); font-weight:600; font-size:15.5px; white-space:nowrap}
+
+  /* ---------- checklist ---------- */
+  .check{list-style:none; padding:0; max-width:66ch}
+  .check li{
+    display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start;
+    padding:10px 0; border-bottom:1px solid var(--rule); margin:0; font-size:17px;
+  }
+  .check li::before{
+    content:""; width:15px; height:15px; border:1.5px solid var(--rule-2);
+    border-radius:2px; margin-top:6px;
+  }
+
+  /* ---------- pace strip ---------- */
+  .pace{
+    display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--rule);
+    background:var(--surface); margin:0 0 24px;
+  }
+  .pace div{
+    flex:1 1 130px; padding:14px 16px; border-right:1px solid var(--rule);
+  }
+  .pace div:last-child{border-right:none}
+  .pace .v{
+    font-family:var(--mono); font-size:22px; font-weight:500; color:var(--accent);
+    font-variant-numeric:tabular-nums; letter-spacing:-.03em; display:block;
+  }
+  .pace .l{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
+
+  footer{padding-block:32px 0; color:var(--ink-3); font-size:15px}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow">Team lead script · Jagrit · AR mine-safety trainer</p>
+    <h1>Eleventh Day Pitch Script</h1>
+    <p class="stand">Three minutes forty, word for word, with the demo built in — plus the choreography and
+      Q&amp;A handoff that are your job and nobody else's.</p>
+    <div class="meta">
+      <span>3:40 target</span>
+      <span>~480 spoken words</span>
+      <span>135 wpm</span>
+      <span>60-second cut included</span>
+    </div>
+
+    <div class="legend">
+      <div><span class="k">/</span><span>Short beat. Breathe.</span></div>
+      <div><span class="k">//</span><span>Full stop. Let it land before you continue.</span></div>
+      <div><span class="k">under</span><span>Stress this word. Two or three per beat, no more.</span></div>
+      <div><span class="k">[ ]</span><span>Stage direction — action, not speech.</span></div>
+    </div>
+  </header>
+
+  <!-- ========= 01 THE SCRIPT ========= -->
+  <section id="script">
+    <div class="sh"><span class="n">01</span><h2>The script</h2></div>
+    <p class="sub">Memorise beats 1 and 6 word for word. Everything between them you can paraphrase — but
+      the first twenty seconds and the last twenty seconds are what the panel carries into the scoring
+      room.</p>
+
+    <div class="pace">
+      <div><span class="v">3:40</span><span class="l">Total</span></div>
+      <div><span class="v">1:30</span><span class="l">Is demo</span></div>
+      <div><span class="v">0:00</span><span class="l">Slides in beat 1</span></div>
+    </div>
+
+    <!-- BEAT 1 -->
+    <div class="beat">
+      <div class="rail"><span class="tc">0:00</span><span class="dur">40 sec · 88 w</span></div>
+      <div>
+        <p class="beat-title">Beat 1 · The eleventh day</p>
+        <div class="dir key">No slide. No phone in your hand. Walk one step forward and look at them. If you
+          read this beat off paper you have lost the room before you started.</div>
+        <p class="line">Good morning. I'm [YOUR NAME], team lead for [TEAM]. <span class="bm">//</span></p>
+        <p class="line">In a Jharkhand coal mine, the worker most likely to die this year is the one who has
+          been on site <span class="st">less than a month</span>. <span class="bm">//</span></p>
+        <p class="line">He's a contract worker. <span class="bm">/</span> He speaks Santali.
+          <span class="bm">/</span> He's on his <span class="st">eleventh day</span>. <span class="bm">//</span></p>
+        <p class="line">Three weeks ago he sat through his safety training. In Hindi. From a manual.
+          <span class="bm">/</span> And nobody ever checked whether he understood a word of it —
+          <span class="bm">/</span> because the law doesn't ask. It counts <span class="st">days</span>.
+          <span class="bm">/</span> Sit for the days, get the certificate.</p>
+      </div>
+    </div>
+
+    <!-- BEAT 2 -->
+    <div class="beat">
+      <div class="rail"><span class="tc">0:40</span><span class="dur">25 sec · 57 w</span></div>
+      <div>
+        <p class="beat-title">Beat 2 · Three gaps</p>
+        <div class="dir">First slide appears here — three words on it, nothing more: Language. Measurement.
+          Reach.</div>
+        <p class="line">So there are three gaps. <span class="bm">/</span> The training is in the wrong
+          language. <span class="bm">/</span> Nobody measures whether it landed. <span class="bm">/</span> And
+          the men at highest risk — contract workers — rotate out before the training calendar ever reaches
+          them. <span class="bm">//</span></p>
+        <p class="line">We built Jagrit to close all three. <span class="bm">/</span> On the phone that's
+          <span class="st">already in his pocket</span>.</p>
+      </div>
+    </div>
+
+    <!-- BEAT 3 -->
+    <div class="beat">
+      <div class="rail"><span class="tc">1:05</span><span class="dur">90 sec · 158 w</span></div>
+      <div>
+        <p class="beat-title">Beat 3 · Demo — the whole point</p>
+        <div class="dir key">You narrate. Your demo operator holds the phone and drives it. Never do both —
+          the moment you look down at a screen you stop being the person talking to the panel.</div>
+
+        <div class="dir">[Operator holds the phone up, status bar facing the judges.]</div>
+        <p class="line">Radio's off. <span class="bm">/</span> Nothing after this point touches a network.
+          <span class="bm">//</span></p>
+
+        <div class="dir">[Operator switches language. Let the Santali audio play — three full seconds, and
+          say nothing over it.]</div>
+        <p class="line">That's Santali. <span class="bm">/</span> Recorded by a native speaker — because
+          there's <span class="st">no text-to-speech for Santali</span>, and about half of Santali speakers
+          don't read the script. <span class="bm">/</span> Audio isn't a feature here. It's the only thing
+          that works. <span class="bm">//</span></p>
+
+        <div class="dir">[Operator points the camera at the judges' own wall.]</div>
+        <p class="line">Now watch. <span class="bm">/</span> That's <span class="st">your</span> wall.
+          <span class="bm">/</span> That's our fire. <span class="bm">//</span></p>
+
+        <div class="dir">[Operator runs the extinguisher drill and deliberately aims at the flame tips.]</div>
+        <p class="line">He picks the extinguisher, pulls the pin, aims. <span class="bm">/</span> Watch — we're
+          aiming at the top of the flames. <span class="bm">//</span></p>
+
+        <div class="dir key">[App marks it wrong. Pause here. This is the single most persuasive moment in
+          the pitch — let them see the failure register.]</div>
+        <p class="line">Wrong. <span class="bm">/</span> Base of the fire, not the flames. <span class="bm">/</span>
+          We're scoring the <span class="st">action</span> — sequence, aim, hesitation — not a multiple-choice
+          question. <span class="bm">//</span></p>
+
+        <div class="dir">[Operator repeats it correctly. Certificate generates. Operator hands the second
+          phone to the nearest judge — physically, into their hand.]</div>
+        <p class="line">Would you scan that for me? <span class="bm">//</span></p>
+        <p class="line">Verified. <span class="bm">/</span> Radio still off.</p>
+      </div>
+    </div>
+
+    <!-- BEAT 4 -->
+    <div class="beat">
+      <div class="rail"><span class="tc">2:35</span><span class="dur">30 sec · 66 w</span></div>
+      <div>
+        <p class="beat-title">Beat 4 · What you just did is the product</p>
+        <div class="dir">[Dashboard operator brings up the compliance view on cue — the attempt the judge
+          just verified should already be on it.]</div>
+        <p class="line">That scan is the actual product. <span class="bm">//</span></p>
+        <p class="line">A supervisor at a pit-top with no signal can confirm in two seconds that this man was
+          trained — <span class="bm">/</span> in what, in which language, on what date, and
+          <span class="st">who approved the content</span>. <span class="bm">//</span></p>
+        <p class="line">And every attempt rolls into a compliance dashboard that tracks refresher dates.
+          <span class="bm">/</span> Which is the thing paper registers do worst.</p>
+      </div>
+    </div>
+
+    <!-- BEAT 5 -->
+    <div class="beat">
+      <div class="rail"><span class="tc">3:05</span><span class="dur">25 sec · 62 w</span></div>
+      <div>
+        <p class="beat-title">Beat 5 · The honest boundary</p>
+        <div class="dir key">Do not skip this beat to save time. Volunteering the limitation before a
+          regulator raises it is worth more than anything you'd fit in its place.</div>
+        <p class="line">To be clear — we <span class="st">don't</span> replace statutory training. We can't,
+          and we won't claim to. <span class="bm">//</span></p>
+        <p class="line">But DGMS has required simulator training for machinery operators since 2011.
+          <span class="bm">/</span> Simulation is already accepted in Indian mining law. <span class="bm">/</span>
+          We're extending it — as a supplement, mapped module by module to the existing syllabus.
+          <span class="bm">/</span> Funded through DMF, CSR, or the Skill Development Mission.</p>
+      </div>
+    </div>
+
+    <!-- BEAT 6 -->
+    <div class="beat">
+      <div class="rail"><span class="tc">3:30</span><span class="dur">15 sec · 41 w</span></div>
+      <div>
+        <p class="beat-title">Beat 6 · Close</p>
+        <div class="dir">Stop moving. Hands still. Say the last two lines slower than everything before
+          them.</div>
+        <p class="line">India already proved <span class="st">two billion</span> vaccine certificates offline,
+          with a signed QR code. <span class="bm">//</span></p>
+        <p class="line">We're doing the same thing for the question of whether a man knows how to get out of a
+          burning mine. <span class="bm">//</span></p>
+        <p class="line">Thank you.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:26px">
+      <span class="lbl">If you're running long</span>
+      <p>Cut in this order, and only in this order. <strong>First:</strong> the funding sentence in beat 5
+        ("Funded through…") — a judge who cares will ask. <strong>Second:</strong> the second half of the
+        Santali explanation in beat 3 (keep "no text-to-speech", drop "half don't read the script").
+        <strong>Third:</strong> beat 2's list collapses to "Wrong language, no measurement, wrong people."</p>
+      <p>Never cut beat 5's opening boundary line, and never cut the deliberate failure in beat 3. Those two
+        are what make you credible.</p>
+    </div>
+  </section>
+
+  <!-- ========= 02 CHOREOGRAPHY ========= -->
+  <section id="team">
+    <div class="sh"><span class="n">02</span><h2>Choreography</h2></div>
+    <p class="sub">The most common way a good team loses a three-minute slot is by sharing it. Every handoff
+      costs eight to twelve seconds of "um, so, yeah" — three handoffs and you've spent a fifth of your
+      pitch on transitions.</p>
+
+    <div class="rule-card">
+      <h4>One voice until Q&amp;A</h4>
+      <p>You speak for the entire three minutes forty. Your teammates operate, they don't narrate. This is
+        not about hierarchy — it's that a single continuous voice lets you build an argument, and a relay
+        race doesn't. Tell your team this explicitly in rehearsal or someone will jump in to help.</p>
+      <p>Then flip it hard the moment Q&amp;A starts: the fastest way to show a real team is for you to route
+        the first technical question to someone else within five seconds.</p>
+    </div>
+
+    <div class="roles">
+      <div class="role lead">
+        <p class="who">You · team lead</p>
+        <h4>Narrate and own the room</h4>
+        <p>All six beats. Eye contact throughout. Hands empty — no phone, no laptop, no paper. Your only job
+          during the demo is to describe what's happening and keep the panel looking at the right thing.</p>
+      </div>
+      <div class="role">
+        <p class="who">Teammate 1 · demo operator</p>
+        <h4>Drive the phone, silently</h4>
+        <p>Runs the module on your narration cues. Hands the second device physically into a judge's hand at
+          the QR beat. Says nothing unless the demo breaks, in which case they switch to Tier 2 without
+          announcing it and you cover with the fallback line.</p>
+      </div>
+      <div class="role">
+        <p class="who">Teammate 2 · dashboard</p>
+        <h4>One cue, executed cleanly</h4>
+        <p>Laptop awake, dashboard already loaded and logged in. Brings it up on your beat-4 cue and nothing
+          else. A fumbled login here kills thirty seconds you do not have.</p>
+      </div>
+      <div class="role">
+        <p class="who">Everyone else</p>
+        <h4>Stand, still, engaged</h4>
+        <p>Facing the judges, not the screen. No phones, no whispering, no fidgeting with the props. A panel
+          reads a distracted back row as a team that doesn't believe its own pitch.</p>
+      </div>
+    </div>
+
+    <h3>Pre-round, every round, 20 minutes before</h3>
+    <ul class="check">
+      <li>Both phones above 80%, brightness maximum, Do Not Disturb on, aeroplane mode <em>on</em></li>
+      <li>Second phone already past first-run permission prompts and sitting on the home screen</li>
+      <li>Printed A5 marker card in your pocket — not in a bag across the room</li>
+      <li>Dashboard loaded and logged in; laptop asleep, never shut down</li>
+      <li>Extinguisher or printed label prop within arm's reach of the demo operator</li>
+      <li>90-second recording on both the phone and the laptop, findable in two taps</li>
+      <li>One full silent run-through of the handoffs — no speech, just the physical choreography</li>
+    </ul>
+  </section>
+
+  <!-- ========= 03 INTERRUPTIONS ========= -->
+  <section id="interrupt">
+    <div class="sh"><span class="n">03</span><h2>When they cut in</h2></div>
+    <p class="sub">Assume you will be interrupted. In a three-minute slot, judges interrupt because they're
+      interested — treat it as a good sign and have the re-entry line ready so you don't lose your thread.</p>
+
+    <div class="rule-card">
+      <h4>Answer in one sentence, then bridge</h4>
+      <p>The mistake is answering fully, which costs you forty seconds and your momentum. Give one sentence,
+        then use a bridge to get back on the rails.</p>
+      <p><strong>Bridges to memorise:</strong> "Short answer is X — and it's exactly why the next thing
+        matters." / "Can I show you instead? It's forty seconds." / "Let me come back to that properly at the
+        end — I want you to see this first."</p>
+    </div>
+
+    <div class="rule-card">
+      <h4>Interrupted before the demo? Get to the demo.</h4>
+      <p>Everything before beat 3 is setup. If you're being questioned at 0:50, answer in one sentence and
+        say: <em>"Let me just show you — it'll answer this better than I can."</em> Then go. You can recover a
+        lost narrative; you cannot recover a lost demo slot.</p>
+    </div>
+
+    <div class="rule-card">
+      <h4>"You have one minute."</h4>
+      <p>It happens. Have this ready as a single unit so you don't improvise a compression under pressure —
+        it's in section 04.</p>
+    </div>
+
+    <div class="rule-card">
+      <h4>The demo breaks</h4>
+      <p>Say it flat, without apology: <em>"Plane detection is struggling with this surface — which is exactly
+        why we built three tiers. Watch."</em> Operator drops the printed marker, switches to Tier 2, carries
+        on. Handled this way a failure is a net gain, because you've just demonstrated the fallback
+        architecture live. Rehearse forcing it at least five times so your tone stays bored rather than
+        relieved.</p>
+    </div>
+  </section>
+
+  <!-- ========= 04 SIXTY SECONDS ========= -->
+  <section id="short">
+    <div class="sh"><span class="n">04</span><h2>The sixty-second cut</h2></div>
+    <p class="sub">For corridor conversations, a judge arriving late, or the moment someone says "give me the
+      short version". Rehearse this separately — it is not an improvised compression of the long one.</p>
+
+    <div class="beat">
+      <div class="rail"><span class="tc">0:00</span><span class="dur">18 sec</span></div>
+      <div>
+        <p class="line">The worker most likely to die in a Jharkhand mine is the one who's been there under a
+          month. <span class="bm">/</span> He got his safety training in Hindi, from a manual, and nobody ever
+          checked if he understood it — <span class="bm">/</span> because the law counts
+          <span class="st">days</span>, not understanding.</p>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="rail"><span class="tc">0:18</span><span class="dur">30 sec</span></div>
+      <div>
+        <div class="dir">[Phone out. Aeroplane mode. Run the fire module against the nearest wall, fail once,
+          pass, generate the certificate.]</div>
+        <p class="line">AR safety training on the phone he already owns. <span class="bm">/</span> No headset.
+          <span class="bm">/</span> Offline. <span class="bm">/</span> In Santali, spoken aloud — because half
+          of Santali speakers don't read the script. <span class="bm">//</span></p>
+        <p class="line">He performs the drill, we score the action — <span class="bm">/</span> and he gets a
+          signed certificate his supervisor verifies by scanning a QR, with no network.</p>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="rail"><span class="tc">0:48</span><span class="dur">12 sec</span></div>
+      <div>
+        <p class="line">We don't replace statutory training — <span class="bm">/</span> we make it provable,
+          and we get it to the workers it currently misses. <span class="bm">//</span></p>
+        <p class="line">Can I show you the full thing?</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:24px">
+      <span class="lbl">Why it ends on a question</span>
+      <p>Never close the short version with "thank you" — that hands them an exit. Ending on "can I show
+        you the full thing?" converts a corridor encounter into a demo. Worst case they say no and you've
+        lost nothing.</p>
+    </div>
+  </section>
+
+  <!-- ========= 05 Q&A ========= -->
+  <section id="qa">
+    <div class="sh"><span class="n">05</span><h2>Running the Q&amp;A</h2></div>
+    <p class="sub">This is the part of the round that is genuinely yours as team lead. You are not the person
+      who answers everything — you're the person who routes fast, rescues teammates, and refuses to bluff.</p>
+
+    <h3>Who takes what — agree this before you walk in</h3>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Topic</th><th>Goes to</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td class="w">Why this, why now</td><td>You</td><td>It's the narrative you just delivered — nobody else should own it</td></tr>
+          <tr><td class="w">Who pays, scale, pilot</td><td>You</td><td>Commercial questions to the lead reads as a team with a decision-maker</td></tr>
+          <tr><td class="w">Regulation, DGMS, compliance</td><td>You</td><td>The highest-stakes answers; don't delegate the one that can end the round</td></tr>
+          <tr><td class="w">ARCore, architecture, crypto</td><td>Tech lead</td><td>Routing this instantly proves you're not a one-person team</td></tr>
+          <tr><td class="w">Performance, offline, sync</td><td>Tech lead</td><td>Needs specifics you shouldn't be carrying in your head</td></tr>
+          <tr><td class="w">Language, literacy, UX</td><td>Design/content</td><td>The research depth lives with whoever did it</td></tr>
+          <tr><td class="w">"What doesn't work yet?"</td><td>You</td><td>Owning the gaps is a leadership signal — take it yourself</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rule-card">
+      <h4>The routing line</h4>
+      <p>Say the name, then get out of the way: <em>"That's [name]'s area — [name]?"</em> Four words. Do it
+        within five seconds of the question landing, and make eye contact with your teammate as you say it so
+        they're not caught cold.</p>
+    </div>
+
+    <div class="rule-card">
+      <h4>The eight-second rescue</h4>
+      <p>If a teammate is floundering, count to eight in your head. Still floundering at eight, step in with
+        <em>"Let me add to that —"</em> and take it. Never <em>"what he means is"</em>, which reads as
+        correcting them in public.</p>
+      <p>Judges notice both failures: a lead who never rescues, and a lead who can't stop interrupting. Eight
+        seconds is roughly the line.</p>
+    </div>
+
+    <div class="rule-card">
+      <h4>When nobody knows</h4>
+      <p><em>"We don't know that yet. Here's how we'd find out —"</em> and then actually say how. This scores
+        higher than a confident wrong answer and far higher than a vague one. You have a validation study
+        designed; use it as the answer to almost any "how do you know" question.</p>
+      <p>Never bluff a number. If you're asked for the Jharkhand fatality figure and you haven't verified it
+        from the DGMS portal, say you're quoting the problem statement and haven't independently confirmed
+        the counting basis. A DGMS judge knows those numbers cold.</p>
+    </div>
+
+    <div class="note">
+      <span class="lbl">The two questions most likely to end your round</span>
+      <p><strong>"You can't carry a phone into a gassy underground mine."</strong> → Surface-only training by
+        design, geofenced, and it's exactly why AR beats VR: he rehearses against his own pit-top's real
+        geometry.</p>
+      <p><strong>"Show me it on a phone that doesn't support ARCore."</strong> → ARCore is a per-device
+        allow-list, not an Android version floor. Three tiers, same rubric, same certificate. Then demo Tier 2
+        on the spot.</p>
+      <p>Full answers to these and thirty-five more are in the playbook document — but these two you should be
+        able to give in your sleep.</p>
+    </div>
+  </section>
+
+  <!-- ========= 06 REHEARSAL ========= -->
+  <section id="rehearse">
+    <div class="sh"><span class="n">06</span><h2>Rehearsal</h2></div>
+    <p class="sub">Six run-throughs will get you further than six more features. Time every single one and
+      write the number down.</p>
+
+    <ul class="check">
+      <li>Run it timed, out loud, standing, six times. Not in your head — out loud. Your silent read is
+        roughly 40% faster than your speaking voice and will lie to you about the length</li>
+      <li>If you're over 3:45 on the third run, start cutting in the order given in section 01 rather than
+        speaking faster. Speeding up is the one adjustment that always makes it worse</li>
+      <li>Have a teammate interrupt you at random points, ten times, until the bridge lines are automatic</li>
+      <li>Force the Tier-2 fallback five times until the recovery looks unremarkable</li>
+      <li>Run the full choreography once in silence — just the physical handoffs, phone movements and the
+        judge handover — so the timing is muscle memory</li>
+      <li>Rehearse beat 1 until you can deliver it with your hands empty and your eyes up. It is the only
+        beat that must be perfect</li>
+      <li>Practise the routing line and the eight-second rescue with your actual teammates, using questions
+        they haven't seen</li>
+      <li>Do one run in front of someone who knows nothing about mining, and ask them afterwards what the
+        product does. If they can't say it in a sentence, beat 2 needs work</li>
+    </ul>
+
+    <div class="note" style="margin-top:26px">
+      <span class="lbl">Fill these in before you rehearse</span>
+      <p>Replace <strong>[YOUR NAME]</strong> and <strong>[TEAM]</strong> in beat 1. Decide on the product
+        name and use it consistently from that point — <em>Jagrit</em> is the suggestion, but an unnamed
+        product reads as unfinished, and changing the name mid-pitch reads worse.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Companion to the Pit-Top Pitch Playbook, which holds the full 37-question answer bank, the 18-item
+      risk register and the sourced fact sheet. This document is the performance; that one is the
+      preparation.</p>
+  </footer>
+</div>
