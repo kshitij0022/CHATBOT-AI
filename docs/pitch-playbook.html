@@ -1,0 +1,1244 @@
+<title>Pit-Top Pitch Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+  :root{
+    --paper:#F2F1EC; --surface:#FBFAF7; --surface-2:#EAE8E1;
+    --ink:#15171B; --ink-2:#565C66; --ink-3:#7C838E;
+    --rule:#DCD9D1; --rule-2:#C7C3B8;
+    --accent:#18477E; --accent-soft:#E3E9F3;
+    --crit:#A31D11; --crit-soft:#F6E2DF;
+    --warn:#84560A; --warn-soft:#F5E9CF;
+    --safe:#0F6743; --safe-soft:#DCEDE4;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#101216; --surface:#181B20; --surface-2:#1F2329;
+      --ink:#E9E7E2; --ink-2:#A9AFB9; --ink-3:#7E8590;
+      --rule:#292D34; --rule-2:#3A3F48;
+      --accent:#83ACE0; --accent-soft:#1A2634;
+      --crit:#EA8375; --crit-soft:#2E1A17;
+      --warn:#DFB460; --warn-soft:#2B2314;
+      --safe:#71C199; --safe-soft:#15271E;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#101216; --surface:#181B20; --surface-2:#1F2329;
+    --ink:#E9E7E2; --ink-2:#A9AFB9; --ink-3:#7E8590;
+    --rule:#292D34; --rule-2:#3A3F48;
+    --accent:#83ACE0; --accent-soft:#1A2634;
+    --crit:#EA8375; --crit-soft:#2E1A17;
+    --warn:#DFB460; --warn-soft:#2B2314;
+    --safe:#71C199; --safe-soft:#15271E;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:17px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{display:grid; grid-template-columns:1fr; max-width:1240px; margin:0 auto;}
+  .rail{display:none}
+  main{padding:0 20px; padding-block:0 72px; min-width:0}
+
+  @media (min-width:1000px){
+    .shell{grid-template-columns:236px minmax(0,1fr); gap:48px; padding-inline:24px}
+    .rail{
+      display:block; position:sticky; top:0; align-self:start;
+      max-height:100vh; overflow-y:auto; padding-block:40px 40px;
+      border-right:1px solid var(--rule);
+    }
+    main{padding-inline:0 24px}
+  }
+
+  /* ---- masthead ---- */
+  .mast{padding-block:44px 26px; border-bottom:2px solid var(--ink)}
+  .eyebrow{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--ink-3); margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--display); font-weight:700; font-size:clamp(34px,6.2vw,56px);
+    line-height:1.03; letter-spacing:-.022em; margin:0 0 16px; text-wrap:balance;
+  }
+  .standfirst{
+    font-size:clamp(17px,2.4vw,20px); color:var(--ink-2); max-width:62ch;
+    margin:0; line-height:1.55;
+  }
+  .mast-meta{
+    display:flex; flex-wrap:wrap; gap:8px 10px; margin-top:22px;
+    font-family:var(--mono); font-size:11.5px;
+  }
+  .mast-meta span{
+    border:1px solid var(--rule-2); border-radius:2px;
+    padding:3px 8px; color:var(--ink-2); background:var(--surface);
+  }
+
+  /* ---- rail nav ---- */
+  .rail-title{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--ink-3); margin:0 0 14px;
+  }
+  .rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+  .rail a{
+    display:flex; gap:10px; text-decoration:none; color:var(--ink-2);
+    font-family:var(--display); font-size:13.5px; font-weight:500; line-height:1.35;
+    padding:6px 8px; border-radius:3px;
+  }
+  .rail a:hover{background:var(--surface-2); color:var(--ink)}
+  .rail a b{font-family:var(--mono); font-weight:400; color:var(--ink-3); font-size:11.5px; padding-top:1px}
+
+  /* ---- sections ---- */
+  section{padding-block:46px; border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:none}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:8px}
+  .sec-num{
+    font-family:var(--mono); font-size:12px; color:var(--accent);
+    letter-spacing:.06em; padding-top:3px;
+  }
+  h2{
+    font-family:var(--display); font-weight:700; font-size:clamp(24px,3.6vw,33px);
+    letter-spacing:-.018em; line-height:1.12; margin:0; text-wrap:balance;
+  }
+  .sec-sub{color:var(--ink-2); margin:0 0 26px; max-width:66ch; font-size:16.5px}
+  h3{
+    font-family:var(--display); font-weight:600; font-size:19px; letter-spacing:-.008em;
+    margin:34px 0 10px; text-wrap:balance;
+  }
+  h4{
+    font-family:var(--mono); font-weight:500; font-size:11.5px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--ink-3); margin:26px 0 10px;
+  }
+  p{margin:0 0 14px; max-width:68ch}
+  ul,ol{margin:0 0 14px; padding-left:22px; max-width:68ch}
+  li{margin-bottom:7px}
+  li::marker{color:var(--ink-3)}
+  strong{font-weight:600}
+  em{font-style:italic}
+  code{font-family:var(--mono); font-size:.87em; background:var(--surface-2); padding:1px 5px; border-radius:2px}
+  a{color:var(--accent)}
+
+  /* ---- pull / hook ---- */
+  .hook{
+    background:var(--surface); border-left:3px solid var(--crit);
+    padding:22px 24px; margin:0 0 26px; max-width:70ch;
+  }
+  .hook p{font-size:19px; line-height:1.5; margin:0 0 12px}
+  .hook p:last-child{margin:0}
+
+  /* ---- spoken line ---- */
+  .say{
+    display:grid; grid-template-columns:auto 1fr; gap:0 14px;
+    border:1px solid var(--rule-2); background:var(--surface);
+    padding:16px 18px; margin:0 0 16px; max-width:70ch; border-radius:3px;
+  }
+  .say-tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--safe); padding-top:5px;
+  }
+  .say.no{border-color:var(--crit-soft); background:var(--crit-soft)}
+  .say.no .say-tag{color:var(--crit)}
+  .say p{margin:0 0 10px; font-size:16.5px}
+  .say p:last-child{margin:0}
+
+  /* ---- run of show ---- */
+  .run{display:flex; flex-direction:column; gap:0; margin:0 0 8px}
+  .beat{
+    display:grid; grid-template-columns:84px 1fr; gap:0 18px;
+    padding:16px 0; border-top:1px solid var(--rule);
+  }
+  .beat:last-child{border-bottom:1px solid var(--rule)}
+  .beat.key{background:var(--accent-soft); margin-inline:-14px; padding-inline:14px}
+  .clock{
+    font-family:var(--mono); font-size:12.5px; color:var(--accent);
+    font-variant-numeric:tabular-nums; padding-top:3px; letter-spacing:-.01em;
+  }
+  .beat h5{
+    font-family:var(--display); font-weight:600; font-size:16.5px;
+    margin:0 0 5px; letter-spacing:-.005em;
+  }
+  .beat p{margin:0 0 8px; font-size:16px; color:var(--ink-2)}
+  .beat p:last-child{margin:0}
+
+  /* ---- Q&A ---- */
+  .persona{
+    margin:36px 0 4px; padding:14px 16px; background:var(--surface);
+    border:1px solid var(--rule); border-radius:3px;
+  }
+  .persona h3{margin:0 0 4px}
+  .persona p{margin:0; font-size:15.5px; color:var(--ink-2); max-width:70ch}
+  .qa{padding:20px 0; border-bottom:1px solid var(--rule)}
+  .q{
+    font-family:var(--display); font-weight:600; font-size:17.5px;
+    line-height:1.35; margin:0 0 10px; display:flex; gap:11px; max-width:70ch;
+  }
+  .qn{
+    font-family:var(--mono); font-weight:400; font-size:12px; color:var(--accent);
+    padding-top:4px; flex:none; letter-spacing:-.01em;
+  }
+  .a{border-left:2px solid var(--rule-2); padding-left:16px; margin-left:2px}
+  .a p{font-size:16.5px; margin:0 0 11px}
+  .a p:last-child{margin:0}
+  .a ul{font-size:16.5px; margin-bottom:11px}
+
+  /* ---- killer cards ---- */
+  .killer{
+    border:1px solid var(--rule-2); border-top:3px solid var(--crit);
+    background:var(--surface); padding:22px 22px 20px; margin:0 0 18px;
+  }
+  .killer .kq{
+    font-family:var(--display); font-weight:700; font-size:19px;
+    line-height:1.3; margin:0 0 6px; letter-spacing:-.012em;
+  }
+  .killer .why{
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-3);
+    letter-spacing:.04em; margin:0 0 16px; text-transform:uppercase;
+  }
+
+  /* ---- forces ---- */
+  .forces{display:grid; gap:16px; grid-template-columns:1fr}
+  @media (min-width:700px){.forces{grid-template-columns:1fr 1fr}}
+  .force{
+    background:var(--surface); border:1px solid var(--rule);
+    padding:20px; display:flex; flex-direction:column; gap:8px;
+  }
+  .force .tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--accent);
+  }
+  .force h3{margin:0; font-size:17.5px}
+  .force p{margin:0; font-size:16px; color:var(--ink-2); max-width:none}
+
+  /* ---- table ---- */
+  .scroller{overflow-x:auto; border:1px solid var(--rule); background:var(--surface); margin-bottom:18px}
+  table{border-collapse:collapse; width:100%; min-width:720px; font-size:15.5px}
+  th,td{text-align:left; padding:11px 13px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink-3); font-weight:500; background:var(--surface-2); position:sticky; top:0;
+  }
+  tr:last-child td{border-bottom:none}
+  td.rid{font-family:var(--mono); font-size:12px; color:var(--ink-3); white-space:nowrap}
+  .chip{
+    display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em;
+    text-transform:uppercase; padding:2px 7px; border-radius:2px; white-space:nowrap;
+  }
+  .chip.c{background:var(--crit-soft); color:var(--crit)}
+  .chip.h{background:var(--warn-soft); color:var(--warn)}
+  .chip.m{background:var(--accent-soft); color:var(--accent)}
+  .chip.s{background:var(--safe-soft); color:var(--safe)}
+
+  /* ---- roadmap ---- */
+  .phase{border-left:2px solid var(--rule-2); padding:0 0 4px 20px; margin:0 0 26px}
+  .phase.now{border-left-color:var(--crit)}
+  .phase.next{border-left-color:var(--warn)}
+  .phase.later{border-left-color:var(--accent)}
+  .phase h3{margin:0 0 3px}
+  .phase .when{font-family:var(--mono); font-size:11.5px; color:var(--ink-3); letter-spacing:.06em; text-transform:uppercase; margin:0 0 12px}
+
+  /* ---- checklist ---- */
+  .check{list-style:none; padding:0; max-width:70ch}
+  .check li{
+    display:grid; grid-template-columns:auto 1fr; gap:12px;
+    padding:9px 0; border-bottom:1px solid var(--rule); margin:0; font-size:16.5px;
+  }
+  .check li::before{
+    content:""; width:15px; height:15px; border:1.5px solid var(--rule-2);
+    border-radius:2px; margin-top:5px;
+  }
+
+  /* ---- source list ---- */
+  .sources{font-size:15px; color:var(--ink-2)}
+  .sources li{margin-bottom:9px}
+
+  .note{
+    background:var(--warn-soft); border:1px solid var(--warn);
+    padding:16px 18px; margin:0 0 18px; max-width:70ch; border-radius:3px;
+  }
+  .note p{margin:0 0 10px; font-size:16px}
+  .note p:last-child{margin:0}
+  .note .lbl{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--warn); display:block; margin-bottom:6px;
+  }
+
+  footer{padding-block:34px 0; color:var(--ink-3); font-size:14.5px}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <p class="rail-title">Playbook</p>
+    <ol>
+      <li><a href="#pitch"><b>01</b>The pitch</a></li>
+      <li><a href="#run"><b>02</b>Run of show</a></li>
+      <li><a href="#demo"><b>03</b>Demo script</a></li>
+      <li><a href="#build"><b>04</b>What you're building</a></li>
+      <li><a href="#killer"><b>05</b>Six killer questions</a></li>
+      <li><a href="#bank"><b>06</b>Question bank</a></li>
+      <li><a href="#risks"><b>07</b>Risk register</a></li>
+      <li><a href="#improve"><b>08</b>Improvements</a></li>
+      <li><a href="#why"><b>09</b>Why not before</a></li>
+      <li><a href="#landmines"><b>10</b>Landmines</a></li>
+      <li><a href="#facts"><b>11</b>Fact sheet</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="mast">
+      <p class="eyebrow">SIH · AR Vocational Training Simulator · Jharkhand Mining &amp; Manufacturing</p>
+      <h1>Pit-Top Pitch Playbook</h1>
+      <p class="standfirst">Everything you say, everything they'll ask, and the three findings that separate a
+        team who read the problem statement from a team who researched it.</p>
+      <div class="mast-meta">
+        <span>8-min pitch + Q&amp;A</span>
+        <span>37 rehearsed answers</span>
+        <span>18 logged risks</span>
+        <span>Sources at the end</span>
+      </div>
+    </header>
+
+    <!-- ============ 01 ============ -->
+    <section id="pitch">
+      <div class="sec-head"><span class="sec-num">01</span><h2>The pitch</h2></div>
+      <p class="sec-sub">Memorise the 60-second version. Everything else in this document is scaffolding
+        around it.</p>
+
+      <h4>The hook — say this first, before any slide</h4>
+      <div class="hook">
+        <p>In Jharkhand, the worker most likely to die underground is the one who has been on site less than
+          a month. He is almost never the one sitting in the vocational training centre.</p>
+        <p>He's a contract worker. He's probably Santali-speaking. He's on his eleventh day.</p>
+      </div>
+
+      <h4>The 60-second version</h4>
+      <div class="say">
+        <span class="say-tag">Say</span>
+        <div>
+          <p>Statutory safety training under the Mines Vocational Training Rules is counted in <em>days</em>,
+            not in understanding. You sit for the days, you get the certificate. Nothing in the system ever
+            checks whether the man understood a word of it — and for a Santali speaker in a Hindi classroom,
+            often he didn't.</p>
+          <p>We built an AR safety trainer that runs on the ten-thousand-rupee Android phone already in his
+            pocket. No headset. He points the camera at his <em>actual</em> workplace and we overlay the fire,
+            the gas cloud, the escape route onto what he is really looking at. He performs the drill. We score
+            the <em>performance</em> — the sequence, the hesitation, the wrong turn — not a multiple-choice quiz.</p>
+          <p>Then we issue a cryptographically signed certificate his supervisor verifies by scanning a QR
+            code — offline, three hundred metres from the nearest signal. Every attempt rolls up to a
+            compliance dashboard a mine manager or a DGMS inspector can actually audit.</p>
+          <p>We are not replacing statutory training. We are making it <strong>provable, repeatable, and
+            available to the workers it currently misses.</strong></p>
+        </div>
+      </div>
+
+      <h4>The one line to close on</h4>
+      <div class="say">
+        <span class="say-tag">Say</span>
+        <div><p>"India already knows how to prove a thing offline with a signed QR code — we did it for two
+          billion vaccine certificates. We're doing the same thing for the question of whether a man knows
+          how to get out of a burning mine."</p></div>
+      </div>
+
+      <h3>Naming it</h3>
+      <p>Pick one and use it consistently from the first slide — an unnamed product reads as unfinished.
+        <strong>Jagrit</strong> (जागृत, "alert / awakened") is the strongest option: the semantics are exactly
+        right for safety, it's one word, and it isn't already taken by a major government system. Avoid
+        <em>Kavach</em> — that's the Indian Railways anti-collision system and every government judge in the
+        room will hear the collision. <em>Suraksha</em>-anything is fine but forgettable.</p>
+    </section>
+
+    <!-- ============ 02 ============ -->
+    <section id="run">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Run of show</h2></div>
+      <p class="sec-sub">Eight minutes, demo-heavy. Judges in a hackathon walk a floor and have seen twenty
+        decks before yours. The phone goes in their hand by minute one-twenty.</p>
+
+      <div class="run">
+        <div class="beat">
+          <span class="clock">0:00–0:40</span>
+          <div>
+            <h5>The eleventh day</h5>
+            <p>The hook above. One image on screen: a pit-top, no bullet points. Do not open with "India is
+              the world's second-largest coal producer." Everyone opens with that.</p>
+          </div>
+        </div>
+        <div class="beat">
+          <span class="clock">0:40–1:20</span>
+          <div>
+            <h5>Three failure modes, not ten</h5>
+            <p><strong>Language:</strong> training is delivered in Hindi to workers whose first language is
+              Santali, Ho or Kurukh. <strong>Measurement:</strong> the law counts attendance-days, so nobody
+              measures comprehension. <strong>Reach:</strong> contract workers rotate faster than the training
+              calendar and belong to nobody's budget.</p>
+          </div>
+        </div>
+        <div class="beat key">
+          <span class="clock">1:20–4:00</span>
+          <div>
+            <h5>Live demo — the whole point</h5>
+            <p>Two complete modules, run on a mid-range phone, in aeroplane mode, with a judge holding the
+              second device. Full script in section 03. If you are interrupted at any earlier point, skip
+              forward to here; you can recover the narrative afterwards, you cannot recover a lost demo slot.</p>
+          </div>
+        </div>
+        <div class="beat">
+          <span class="clock">4:00–5:00</span>
+          <div>
+            <h5>How it works — one architecture slide</h5>
+            <p>Three tiers of AR degradation, the assessment state machine, the signed-credential chain.
+              Spend the most time on the degradation tiers: it is the single most technically credible
+              thing you have.</p>
+          </div>
+        </div>
+        <div class="beat">
+          <span class="clock">5:00–5:45</span>
+          <div>
+            <h5>The compliance loop</h5>
+            <p>Your actual differentiator. Worker attempt → signed record → supervisor offline verify →
+              manager dashboard → refresher due-date tracking. This is the part that makes a mine <em>want</em>
+              the product rather than tolerate it.</p>
+          </div>
+        </div>
+        <div class="beat">
+          <span class="clock">5:45–6:30</span>
+          <div>
+            <h5>Language &amp; offline</h5>
+            <p>Lead with the finding, not the feature: roughly half of Santali speakers do not read Ol Chiki,
+              so text localisation alone fails them. Everything is <strong>audio-first, recorded by native
+              speakers</strong>, because no production-grade Santali text-to-speech exists. Say that sentence
+              out loud — it is the moment a domain judge realises you did primary research.</p>
+          </div>
+        </div>
+        <div class="beat">
+          <span class="clock">6:30–7:15</span>
+          <div>
+            <h5>Evidence, and what is not built yet</h5>
+            <p>Cite the 2024 <em>Safety Science</em> meta-analysis honestly, including its null result
+              (section 11). Then name two things that don't work yet. Volunteering your own gaps buys more
+              credibility in a hackathon than any feature you could add in its place.</p>
+          </div>
+        </div>
+        <div class="beat">
+          <span class="clock">7:15–8:00</span>
+          <div>
+            <h5>Who pays, and what happens next</h5>
+            <p>DMF funds, CSR under §135, Jharkhand Skill Development Mission, contractor work-order
+              condition. Pilot: two mines and one steel unit. Close on the signed-QR line.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="lbl">Format warning</span>
+        <p>Hackathon judging is usually three short rounds across two days with different panels, not one
+          long presentation. Build the pitch so it survives being cut off at 2:00, 4:00 or 6:00 — each beat
+          above should end on a complete thought, and the demo should be reachable from any of them.</p>
+      </div>
+    </section>
+
+    <!-- ============ 03 ============ -->
+    <section id="demo">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Demo script</h2></div>
+      <p class="sec-sub">AR demos fail in judging rooms: fluorescent light, glass tables with no trackable
+        plane, crowded backgrounds, dying batteries. Assume it will go wrong and rehearse the recovery.</p>
+
+      <h3>Pre-flight, run 20 minutes before every round</h3>
+      <ul class="check">
+        <li>Both phones charged above 80%, brightness at maximum, Do Not Disturb on</li>
+        <li><strong>Aeroplane mode ON</strong> — this is a demo beat, not just hygiene: it proves offline
+          operation before anyone asks</li>
+        <li>Printed image-target card in your bag (A5, matte, not glossy) for the marker-AR fallback when
+          plane detection fails on a glass table</li>
+        <li>A physical prop: a real fire-extinguisher or a printed label. Judges remember the object.</li>
+        <li>Second phone loaded with the identical APK, already past first-run permissions</li>
+        <li>90-second screen recording of the full happy path, on the phone <em>and</em> on the laptop</li>
+        <li>Wired display cable tested on the venue's projector — never rely on wireless mirroring</li>
+        <li>Dashboard open in a browser tab and already logged in; laptop asleep, not shut down</li>
+      </ul>
+
+      <h3>The seven beats</h3>
+      <div class="run">
+        <div class="beat">
+          <span class="clock">1</span>
+          <div><h5>Show the aeroplane icon</h5><p>Hold the status bar up. "Nothing after this point touches a
+            network." Two seconds, enormous credibility.</p></div>
+        </div>
+        <div class="beat">
+          <span class="clock">2</span>
+          <div><h5>Switch to Santali, let it speak</h5><p>Change the language and let the audio play aloud for
+            three or four seconds before you talk over it. Silence is the point — the room hears a language
+            it has never heard a piece of software speak.</p></div>
+        </div>
+        <div class="beat">
+          <span class="clock">3</span>
+          <div><h5>Run the fire module against the real room</h5><p>Point the camera at the judges' own wall.
+            Overlay the smoke and the exit routing on <em>their</em> room. Narrate the PASS sequence as the
+            worker performs it.</p></div>
+        </div>
+        <div class="beat key">
+          <span class="clock">4</span>
+          <div><h5>Fail on purpose, then pass</h5><p>Deliberately aim the extinguisher at the flame tips
+            instead of the base, and let the app mark it wrong. <strong>Most teams only ever show the happy
+            path.</strong> Showing a real failure proves the assessment engine is scoring behaviour rather
+            than playing a video, and it is the most persuasive ten seconds in the whole demo.</p></div>
+        </div>
+        <div class="beat">
+          <span class="clock">5</span>
+          <div><h5>Generate the certificate</h5><p>Show the score breakdown — sequence, time-to-action, errors
+            — not just a pass stamp.</p></div>
+        </div>
+        <div class="beat key">
+          <span class="clock">6</span>
+          <div><h5>Hand a judge the second phone</h5><p>Let <em>them</em> scan the QR and watch it verify with
+            the radio off. A judge who has physically participated argues for you in the scoring room. This is
+            the highest-leverage moment available to you; do not let a teammate do it for them.</p></div>
+        </div>
+        <div class="beat">
+          <span class="clock">7</span>
+          <div><h5>Close the loop on the dashboard</h5><p>Sync, then show that exact attempt appearing in the
+            compliance view with the refresher due-date. Beginning to end, in front of them, in under three
+            minutes.</p></div>
+        </div>
+      </div>
+
+      <h3>If the AR fails live</h3>
+      <div class="say">
+        <span class="say-tag">Say</span>
+        <div><p>"Plane detection is struggling with this surface — which is exactly why we built three tiers.
+          Watch." <em>[Put down the printed marker, switch to Tier 2, carry on.]</em></p></div>
+      </div>
+      <p>Turning a failure into a demonstration of the fallback architecture is a net <em>gain</em>. Rehearse
+        this deliberately: force a Tier-2 fallback at least five times before the finale so the transition is
+        smooth and your tone stays unbothered. Only if both tiers die do you go to the recording — and say
+        plainly that it's a recording.</p>
+    </section>
+
+    <!-- ============ 04 ============ -->
+    <section id="build">
+      <div class="sec-head"><span class="sec-num">04</span><h2>What you're building</h2></div>
+      <p class="sec-sub">Enough architecture to answer any technical question without a slide. The three
+        design decisions below each exist because of a research finding, and each one is defensible under
+        pressure.</p>
+
+      <h3>Decision 1 — Three tiers of AR, not one</h3>
+      <p>ARCore runs on a Google-certified device <em>allow-list</em>, not on a spec sheet. A brand-new
+        budget phone with Android 13 can fail to support it while a four-year-old mid-ranger works fine.
+        "Android 10+" in the problem statement is therefore not sufficient, and a single-tier AR app will
+        simply not launch for a meaningful share of your users.</p>
+      <ul>
+        <li><strong>Tier 1 — markerless.</strong> ARCore via AR Foundation: plane detection, 6-DoF tracking,
+          depth where available. The full experience.</li>
+        <li><strong>Tier 2 — marker-based.</strong> Camera-and-gyroscope image tracking against a printed
+          target already present at every Indian mine: the statutory safety signage, a helmet sticker, or an
+          A5 card in the VTC. Runs on any camera phone. This is also your live-demo insurance.</li>
+        <li><strong>Tier 3 — gyro panorama.</strong> A pre-rendered 360° scene driven by the orientation
+          sensor. No camera, no tracking, no certification needed. Degraded, but the drill still runs and the
+          assessment still scores.</li>
+      </ul>
+      <p>The app probes capability on first launch and picks a tier silently. The worker is never shown an
+        error; the assessment rubric is identical across all three so a certificate means the same thing
+        whichever tier produced it.</p>
+
+      <h3>Decision 2 — Score the performance, not a quiz</h3>
+      <p>Each module is a state machine with a rubric attached, not a video with questions at the end. For
+        the extinguisher drill you are scoring the PASS sequence order, whether the aim goes to the base of
+        the flame, time-to-first-action, wrong-exit selections, and whether the buddy-check step was skipped.
+        Scenario variants are randomised per attempt so the answer cannot be memorised or passed between
+        workers.</p>
+      <p>This matters commercially as well as pedagogically: a time-and-order trace is an <em>auditable
+        record of behaviour</em>, which is a thing paper registers cannot produce at all.</p>
+
+      <h3>Decision 3 — Offline-verifiable signed credentials</h3>
+      <p>The certificate payload — worker ID, module and content version, score, issuer, timestamp, photo
+        hash — is signed with Ed25519, compressed, and rendered as a QR code. The verifier app carries the
+        public key, so verification is a local signature check with no network and no lookup. Revocations
+        sync opportunistically.</p>
+      <p>This is the same architectural pattern India already deployed at national scale for vaccination
+        certificates, which is a precedent worth naming out loud. It is also the answer to "why not
+        blockchain": you need tamper-evidence and offline verification, both of which a signature gives you;
+        a distributed ledger adds a network dependency to a system whose defining constraint is that there
+        is no network.</p>
+
+      <h3>The rest of the stack</h3>
+      <ul>
+        <li><strong>Client:</strong> Unity LTS + AR Foundation → single APK. Addressables for module assets
+          so the base APK stays small and modules download over Wi-Fi at the training centre.</li>
+        <li><strong>On-device store:</strong> SQLite, append-only attempt log with UUIDs — no merge conflicts
+          when a device syncs after three weeks offline.</li>
+        <li><strong>Localisation:</strong> content separated from locale entirely. Adding Ho or Kurukh is a
+          string table plus an audio recording session, with no code change. Bundle Noto Sans Ol Chiki
+          <em>inside</em> the APK — most Android devices do not ship it and unstyled Ol Chiki renders as
+          empty boxes.</li>
+        <li><strong>Dashboard:</strong> web app, role-scoped views for contractor, mine manager and
+          inspector; refresher-due tracking; export in the format the statutory register expects.</li>
+      </ul>
+    </section>
+
+    <!-- ============ 05 ============ -->
+    <section id="killer">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Six killer questions</h2></div>
+      <p class="sec-sub">These six can end your round. Everything else is recoverable. Rehearse these until
+        the answers are reflexive — particularly the first two, which most teams have never considered.</p>
+
+      <div class="killer">
+        <p class="kq">"You can't carry a phone into a gassy underground mine. Your entire premise is
+          illegal."</p>
+        <p class="why">Asked by · a DGMS officer or any working mining engineer · fatal if unprepared</p>
+        <div class="a">
+          <p>This is the question that separates teams who have been near a mine from teams who have not.
+            Non-flameproof electronics are restricted in gassy seams for obvious ignition reasons, and a judge
+            from the sector will ask it within the first two minutes.</p>
+          <div class="say"><span class="say-tag">Say</span><div>
+            <p>"Correct, and that's a design constraint we built around rather than an oversight. Training
+              happens at the surface — at the vocational training centre, at the pit-top, in the rest shelter,
+              at the start of shift. The AR overlays a <em>simulated</em> hazard onto a <em>safe</em> location.
+              We never ask anyone to use a phone in a restricted zone, and the app is geofenced to refuse to
+              start inside one."</p>
+            <p>"That's also why AR beats VR here: the worker rehearses against the real geometry of his own
+              pit-top and his own plant floor, so what transfers is site-specific, not generic."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="killer">
+        <p class="kq">"This doesn't satisfy the Mines Vocational Training Rules. So what have you actually
+          built — a game?"</p>
+        <p class="why">Asked by · regulator, senior industry · fatal if you claim replacement</p>
+        <div class="a">
+          <p>Deploying a simulator does not by itself make a training programme compliant; statutory
+            obligations under the Mines Act are not discharged by technology. Any team that claims to
+            "replace DGMS training" loses the round on the spot.</p>
+          <div class="say"><span class="say-tag">Say</span><div>
+            <p>"We don't replace statutory training and we'd be wrong to try. We do three things the statutory
+              system currently does badly. One: we deliver the same syllabus in the worker's own language,
+              which a Hindi classroom doesn't. Two: we measure comprehension, which day-counting doesn't. And
+              three: we produce a tamper-evident record, which a paper register doesn't."</p>
+            <p>"There's precedent for the direction — DGMS Circular 04 of 2011 already requires simulator
+              training for heavy earth-moving machinery operators. Simulation is an accepted modality in
+              Indian mining law. We're extending it to the domains that don't have it yet, as a supplement
+              mapped module-by-module to the existing syllabus."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="killer">
+        <p class="kq">"Training that creates false confidence is worse than no training. How is this not
+          more dangerous?"</p>
+        <p class="why">Asked by · academic, safety professional · tests intellectual honesty</p>
+        <div class="a">
+          <p>Negative transfer is a real and documented risk in simulation training, and the honest answer
+            wins far more credit than a defensive one.</p>
+          <div class="say"><span class="say-tag">Say</span><div>
+            <p>"That risk is real and we designed against it explicitly. We never issue a competency claim —
+              the artefact is a <em>training attempt record</em>, and the wording on the certificate says so.
+              A module cannot be marked complete until an instructor counter-signs the physical drill; until
+              then it reads 'AR module complete, physical drill pending'. The mine sets the pass threshold,
+              not us."</p>
+            <p>"And the evidence actually supports this framing. The 2024 <em>Safety Science</em> meta-analysis
+              found AR improves retention and long-term self-efficacy over video training, but found <em>no</em>
+              significant advantage for raw knowledge acquisition. So we use AR only for the spatial and
+              procedural content where it demonstrably helps — routing, aiming, zone recognition — and plain
+              narrated audio for factual content. We're not claiming AR is better at everything."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="killer">
+        <p class="kq">"Show me it running on a Redmi A3. That phone doesn't support ARCore."</p>
+        <p class="why">Asked by · a technical judge who has shipped an AR app · catches most teams</p>
+        <div class="a">
+          <div class="say"><span class="say-tag">Say</span><div>
+            <p>"You're right, and that's exactly why the app has three tiers rather than one. ARCore is an
+              allow-list, not a spec — so we detect capability at launch and fall back to marker tracking on
+              camera and gyroscope, and to a gyro-driven panorama below that. Same rubric, same certificate,
+              degraded visuals. Here —" <em>[hand them the phone, force Tier 2 with the printed card]</em></p>
+          </div></div>
+          <p>Carry a genuinely non-ARCore device to the finale if you can borrow one. Demonstrating Tier 2 on
+            hardware the judge nominated is worth more than any slide.</p>
+        </div>
+      </div>
+
+      <div class="killer">
+        <p class="kq">"Tata and several vendors already sell VR mine-safety training. What's new here?"</p>
+        <p class="why">Asked by · industry, investor-type judges · tests market awareness</p>
+        <div class="a">
+          <div class="say"><span class="say-tag">Say</span><div>
+            <p>"They do, and they're good — Tata Projects has real VR modules, and there are DGMS-aligned VR
+              blasting simulators on the market. But look at who they serve: large public-sector buyers, a
+              headset, a fixed installation at a training centre. That's a capital purchase, and the economics
+              push vendors towards big accounts."</p>
+            <p>"The man in the fatality statistics is a contract worker at a small mine or a mica unit who
+              will never travel to that installation. He has a phone. Our wedge is the long tail, the contract
+              workforce, and the tribal languages nobody else will fund. We'd rather partner with those vendors
+              than compete — they own the deep-simulation tier, we own reach."</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="killer">
+        <p class="kq">"Where does your 20%-retention figure come from?"</p>
+        <p class="why">Asked by · an academic judge · a trap hiding inside the problem statement</p>
+        <div class="a">
+          <p>The "retention below 20% after one week" claim in the problem statement echoes the
+            <em>learning pyramid</em> — a set of retention percentages with no traceable primary source,
+            repeatedly misattributed to Edgar Dale, whose 1946 Cone of Experience contained no percentages at
+            all. If an education researcher is on your panel, they know this. Do not put the number on a
+            slide.</p>
+          <div class="say"><span class="say-tag">Say</span><div>
+            <p>"We deliberately left that number out. It traces back to the learning pyramid, which doesn't
+              have a verifiable source, so we didn't want to build a case on it. What <em>is</em> well
+              supported is that active practice beats passive instruction, and separately that spaced
+              repetition counters forgetting — which is why our modules are five minutes long and re-issued on
+              a schedule rather than delivered once."</p>
+          </div></div>
+          <p>Handled this way, the weakest sentence in the problem statement becomes the strongest signal
+            that you did your own research.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 ============ -->
+    <section id="bank">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Question bank</h2></div>
+      <p class="sec-sub">Grouped by who asks. Read your panel in the first thirty seconds and prioritise
+        accordingly — a DGMS officer and a venture judge will not ask you a single question in common.</p>
+
+      <div class="persona">
+        <h3>A · The regulator or safety officer</h3>
+        <p>Wants to know you understand that mining safety is a legal regime, not a UX problem. Will punish
+          overclaiming harder than any other judge.</p>
+      </div>
+
+      <div class="qa"><p class="q"><span class="qn">A1</span>Who signs off that your training content is
+        correct?</p><div class="a">
+        <p>We're a delivery platform, not a content authority. Modules are authored against DGMS circulars
+          and the mine's own standard operating procedures, then reviewed and approved by that mine's safety
+          officer or VTC instructor. The app records who approved which content version, so every certificate
+          traces back to a named human who signed off on what was taught.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">A2</span>How do you stop a worker sending someone else to
+        do the module for him?</p><div class="a">
+        <p>Four layers. A photo is captured at start and end and the hash is bound into the signed
+          certificate, so the verifier sees the face. The supervisor co-signs with a PIN. Attempts are bound
+          to a device ID. And scenario variants are randomised, so a memorised answer sequence fails. We also
+          flag time anomalies — a module completed impossibly fast is queued for review rather than
+          auto-rejected.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">A3</span>Is a QR certificate legally valid?</p><div class="a">
+        <p>It doesn't have to be, and we're careful not to claim it is. The statutory register stays the
+          statutory register; our record is <em>evidence feeding into</em> it, in the format that register
+          expects. What it adds is tamper-evidence and instant offline verification at the gate — which paper
+          cannot do.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">A4</span>What happens when a worker who passed your module
+        is injured anyway?</p><div class="a">
+        <p>The record works in the mine's favour in that investigation, not against it: there is a timestamped
+          trace of exactly what he was taught, in which language, on which date, approved by whom — which is
+          more than a signature in a register provides. We do not certify competence, we certify that a
+          training attempt occurred and how it scored, and the certificate says so in those words.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">A5</span>How does this handle refresher intervals?</p>
+        <div class="a"><p>This is the thing paper does worst and we do best. The dashboard tracks the due
+          date per worker per module, flags lapses before they happen, and surfaces them by contractor — so a
+          manager can see at a glance which crew is out of date before an inspector does.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">A6</span>Which five domains, and why did you build these
+        two first?</p><div class="a">
+        <p>Fire and explosion response, gas leak and confined space, machinery guarding and lock-out, electrical
+          and working-at-height, and haulage and transport. We built fire and gas first for a specific reason:
+          both are <em>spatial</em> problems — where the exit is, where the hazard zone ends, where you stand
+          relative to your buddy — and spatial procedure is precisely where the evidence says AR outperforms
+          video. Machinery lock-out has a bigger factual component, so it needs a different mix.</p></div></div>
+
+      <div class="persona">
+        <h3>B · The technical judge</h3>
+        <p>Wants to find the thing you hand-waved. Answer with numbers wherever you have them and say "we
+          haven't measured that yet" where you don't.</p>
+      </div>
+
+      <div class="qa"><p class="q"><span class="qn">B1</span>Why AR and not VR?</p><div class="a">
+        <p>Four reasons, in order of weight. Cost and reach — no headset, it runs on a phone the worker
+          already owns. Site specificity — he rehearses against his own workplace geometry, so transfer is to
+          that place, not a generic 3D mine. Hygiene and logistics — shared headsets in a mining camp are a
+          real operational problem. And simulator sickness, which matters when your audience won't opt back
+          in after a bad first experience.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B2</span>Tracking in low light, dust and steam?</p>
+        <div class="a"><p>Genuinely hard, and we'd rather say so than pretend. Feature-based tracking degrades
+          badly in low-contrast, dusty environments. Three mitigations: training is surface-first and
+          daylight-first by design; Tier-2 marker tracking is far more robust than plane detection under poor
+          conditions because it only needs to resolve one high-contrast target; and torch-assisted capture for
+          indoor plant areas. We have not yet tested inside an operating mica unit — that's in the pilot
+          plan.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B3</span>APK size and how modules get onto a phone with no
+        data?</p><div class="a"><p>Base APK under about 120 MB with the two core modules; further modules ship
+        as Addressable bundles. Distribution is at the point where connectivity exists anyway — Wi-Fi at the
+        VTC or the contractor's office during induction. We're also building device-to-device transfer over
+        Wi-Fi Direct so one supervisor's phone can seed a crew with no internet at all.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B4</span>Battery and thermal throttling on a mid-range
+        chip?</p><div class="a"><p>AR is the most expensive thing a phone can do, and a Helio G85-class device
+        throttles within minutes. That's the reason modules are four to six minutes rather than thirty — the
+        pedagogy and the thermal envelope happen to agree. We target a stable 30 FPS with baked lighting,
+        aggressive LODs and no runtime shader compilation, and we pre-warm shaders at install.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B5</span>What exactly is the assessment engine?</p>
+        <div class="a"><p>A per-module state machine with a scoring rubric. For the extinguisher drill it
+        scores PASS-sequence order, whether aim goes to the base of the flame, time-to-first-action, wrong
+        exits chosen, and skipped buddy-checks. Output is a weighted score plus a per-step trace — not a
+        single pass/fail bit — which is what makes the record auditable.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B6</span>Someone photographs a certificate QR and reuses
+        it. Then what?</p><div class="a"><p>The payload binds worker ID, photo hash, module version and issue
+        date under an Ed25519 signature, and the verifier renders the bound photo on screen. Copying the QR
+        copies someone else's face onto the supervisor's screen. Keys live in Android Keystore, rotate per
+        issuing site, and a revocation list syncs opportunistically — so a compromised key invalidates one
+        site's certificates, not the whole system.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B7</span>Why not blockchain for the certificates?</p>
+        <div class="a"><p>Because the defining constraint is that there's no network. We need tamper-evidence
+        and offline verification; a digital signature gives us both, in about 64 bytes, with no consensus
+        layer and no connectivity. A ledger would add a network dependency to solve a problem we don't
+        have.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B8</span>How do you sync after weeks offline without
+        conflicts?</p><div class="a"><p>The local store is an append-only event log with client-generated
+        UUIDs. Attempts are immutable facts, not mutable rows, so there's nothing to merge — the server
+        accepts events idempotently in any order. No last-write-wins, no conflict resolution needed.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B9</span>Is there Santali text-to-speech?</p><div class="a">
+        <p>No — and that's a finding, not a gap we forgot. There is no production-grade Santali TTS, and
+        Santali is a low-resource language for speech tooling generally. So all audio is recorded by native
+        speakers. It's slower and it costs money, but it's the only honest option, and it also lets us match
+        the local dialect, which synthetic speech could not do even if it existed.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B10</span>Will Ol Chiki even render on these phones?</p>
+        <div class="a"><p>Not reliably from the system font — most Android devices don't ship an Ol Chiki
+        face, and unstyled text renders as empty boxes. We bundle Noto Sans Ol Chiki inside the APK and
+        reference it explicitly rather than trusting the platform. It's a small detail that decides whether
+        the feature works at all on a real worker's phone.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B11</span>Why native rather than WebXR or a PWA?</p>
+        <div class="a"><p>WebXR support across Android mid-range is patchy and camera performance in a browser
+        is materially worse. More decisively, we need genuine offline install and on-device asset storage
+        measured in tens of megabytes. The dashboard is a web app; the trainer has to be native.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">B12</span>How would you prove it actually works?</p>
+        <div class="a"><p>A pre/post design with a 30-day retention re-test, against a matched control group
+        given the existing classroom session. The primary outcome is a hazard-spotting task scored by an
+        instructor blind to condition, not a questionnaire. Secondary: time-to-correct-action in a physical
+        drill. Two mines, one steel unit, roughly 200 workers. We have designed this study but not run it,
+        and we'd say so.</p></div></div>
+
+      <div class="persona">
+        <h3>C · The government or administrative judge</h3>
+        <p>Wants to know it scales across a state and who signs the cheque. Weak answers here read as a
+          student project.</p>
+      </div>
+
+      <div class="qa"><p class="q"><span class="qn">C1</span>Who pays for this?</p><div class="a">
+        <p>Four viable routes, and we'd pursue them in parallel rather than betting on one. District Mineral
+          Foundation funds, which exist precisely for mining-affected communities. CSR under §135 of the
+          Companies Act, where large mining and steel companies already have obligations. The Jharkhand Skill
+          Development Mission for the vocational-training angle. And commercially, the mine operator itself —
+          because a per-worker licence is cheaper than the VTC-days and lost production it displaces.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">C2</span>How do you reach contract workers who belong to
+        nobody's budget?</p><div class="a">
+        <p>By attaching it to the one gate everyone already passes through: the gate pass. If a verified safety
+          record becomes a precondition for a gate pass, distribution stops being a marketing problem and
+          becomes an operational one. The principal employer has both the leverage and the statutory interest
+          to enforce it, and the contractor absorbs it as a work-order condition.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">C3</span>Which languages beyond Hindi and Santali?</p>
+        <div class="a"><p>Ho, Mundari, Kurukh, Khortha and Nagpuri, in roughly that order of workforce
+        weight. Because content and locale are fully separated, each new language is an audio recording
+        session plus a string table — no code change, no rebuild of the modules. That's a deliberate
+        architectural choice made for exactly this question.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">C4</span>What does the pilot look like?</p><div class="a">
+        <p>Two coal mines of different sizes, one steel unit, one mica processing cluster — the last one
+        specifically because small units are where the current system fails hardest and where nobody else is
+        building. Roughly 200 workers, one quarter, with the validation study in B12 running alongside. The
+        output we care about is a DGMS regional endorsement, because that's what unlocks everything
+        after.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">C5</span>Can a worker with low literacy and no smartphone
+        experience actually use this?</p><div class="a">
+        <p>It's designed on the assumption that he can't read and hasn't used an app. No text entry anywhere.
+        Icon and voice driven. Three taps from launch to a running module. Single-thumb reach. The first run
+        is supervisor-assisted by design rather than by accident. We want to test this with actual workers
+        rather than with students — it's the assumption most likely to be wrong, and we'd rather find out in
+        a pilot than in a pitch.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">C6</span>What about workers who share a phone, or have a
+        feature phone?</p><div class="a"><p>Real and common. The app supports a session model where one device
+        serves a crew — worker selects or is selected by the supervisor, completes, hands over — and each
+        attempt is bound to the worker, not the handset. For crews with no smartphone at all, the device is
+        the supervisor's or the VTC's, used in kiosk mode. The product does not assume one phone per
+        worker.</p></div></div>
+
+      <div class="persona">
+        <h3>D · The industry or commercial judge</h3>
+        <p>Wants a business, not a feature. Answer in unit economics.</p>
+      </div>
+
+      <div class="qa"><p class="q"><span class="qn">D1</span>What's the business model?</p><div class="a">
+        <p>Per-worker, per-year licence sold to the operator or contractor, with a content-authoring tier for
+        mines that want their own SOPs turned into modules, and a government licensing route for state-wide
+        deployment. The authoring tier is the interesting one — it turns a product into a platform and it's
+        where the margin lives.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">D2</span>What's the moat, realistically?</p><div class="a">
+        <p>Not the AR — that's replicable in months. Three things are not. A content library mapped
+        circular-by-circular to Indian mining regulation, which takes domain access rather than engineering.
+        Verification network effects — once mines and gates accept the credential, switching cost is the whole
+        installed base. And a tribal-language asset library that is expensive, unglamorous, and that no
+        commercial vendor has an incentive to build.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">D3</span>What's your cost per worker?</p><div class="a">
+        <p>Dominated by content production, not software: native-speaker recording, subject-matter review and
+        3D assets per module. Marginal cost per additional worker is close to zero, so the economics improve
+        sharply with deployment size. Frame it against the alternative — one lost-time injury, or the
+        production hours lost to pulling a crew to a training centre for a day.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">D4</span>Why won't a large vendor just build this?</p>
+        <div class="a"><p>They could, and if they do the workers are safer, which is fine. But their sales
+        motion is high-ticket enterprise installations, and the segment we're targeting — small mines, mica
+        units, contract labour — is the one their economics steer them away from. We'd rather be their reach
+        layer than their competitor.</p></div></div>
+
+      <div class="persona">
+        <h3>E · The meta questions</h3>
+        <p>Asked at the end, often casually. They are not casual — they are testing self-awareness.</p>
+      </div>
+
+      <div class="qa"><p class="q"><span class="qn">E1</span>What's the biggest risk to this project?</p>
+        <div class="a"><p>Adoption, not technology — and specifically the risk that scores get used
+        punitively. The moment a worker believes a bad score can cost him work, he games it or refuses it, and
+        the data becomes worthless at the same moment the training does. So the design commitment is that
+        individual scores are visible to the worker and his instructor; management sees cohort completion and
+        lapse rates, not individual rankings. That's a product decision made to protect the thing that makes
+        the product work.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">E2</span>What doesn't work yet?</p><div class="a">
+        <p>Name two specifics and stop. For example: Tier-3 panorama fallback is stubbed rather than complete;
+        Santali audio covers module one but module two is still Hindi-only; the dashboard's export doesn't yet
+        match the statutory register format. Judges have watched teams claim everything works all day. The
+        team that volunteers its gaps is remembered.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">E3</span>If we gave you ₹50 lakh tomorrow, what's first?</p>
+        <div class="a"><p>Not features. A field validation study with a real VTC partner, a native-speaker
+        recording programme across four languages, and someone senior enough to sit with DGMS on whether a
+        competency-based record can eventually count towards statutory requirements. The engineering is the
+        cheap part; the evidence and the regulatory path are what actually gate deployment.</p></div></div>
+
+      <div class="qa"><p class="q"><span class="qn">E4</span>What would make you abandon this approach?</p>
+        <div class="a"><p>If a pilot showed workers could pass the AR assessment and still fail a physical
+        drill at the same rate as the control group, the core premise would be wrong and we'd say so. That's
+        exactly what the 30-day retention study is designed to detect, and we'd rather it surface in a pilot
+        of 200 than after state-wide deployment.</p></div></div>
+    </section>
+
+    <!-- ============ 07 ============ -->
+    <section id="risks">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Risk register</h2></div>
+      <p class="sec-sub">Bring this as a printed page. Producing a structured risk register when a judge asks
+        "what are the risks" is a different class of answer from improvising two.</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>ID</th><th>Risk</th><th>Class</th><th>Sev</th><th>Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td class="rid">R-01</td><td>ARCore device allow-list excludes a large share of target phones</td><td>Technical</td><td><span class="chip c">Critical</span></td><td>Three-tier degradation; capability probe at launch; identical rubric across tiers</td></tr>
+            <tr><td class="rid">R-02</td><td>Phone use prohibited in gassy or restricted zones</td><td>Regulatory</td><td><span class="chip c">Critical</span></td><td>Surface-only training by design; geofenced refusal; explicit in-app warning screen</td></tr>
+            <tr><td class="rid">R-03</td><td>Negative transfer — worker over-confident after passing</td><td>Safety</td><td><span class="chip c">Critical</span></td><td>Attempt record not competency claim; instructor counter-sign on physical drill; mine sets threshold</td></tr>
+            <tr><td class="rid">R-04</td><td>Worker performs AR drill while walking in a live plant area</td><td>Safety</td><td><span class="chip h">High</span></td><td>Stationary mode enforced; spotter required for movement modules; motion cut-off</td></tr>
+            <tr><td class="rid">R-05</td><td>Not accepted as satisfying statutory training obligations</td><td>Regulatory</td><td><span class="chip h">High</span></td><td>Positioned as supplement from day one; module-to-syllabus mapping; DGMS liaison in pilot</td></tr>
+            <tr><td class="rid">R-06</td><td>Scores used punitively; workers game or refuse the system</td><td>Human</td><td><span class="chip h">High</span></td><td>Cohort-level visibility for management; individual scores to worker and instructor only</td></tr>
+            <tr><td class="rid">R-07</td><td>Contract workers share devices or own none</td><td>Adoption</td><td><span class="chip h">High</span></td><td>Crew-session model; supervisor kiosk mode; attempt bound to worker not handset</td></tr>
+            <tr><td class="rid">R-08</td><td>Low print and digital literacy blocks independent use</td><td>Adoption</td><td><span class="chip h">High</span></td><td>Zero text entry; icon and voice UI; three taps to start; supervisor-assisted first run</td></tr>
+            <tr><td class="rid">R-09</td><td>No budget owner for contract labour training</td><td>Commercial</td><td><span class="chip h">High</span></td><td>Gate-pass precondition; work-order clause; DMF and CSR funding routes</td></tr>
+            <tr><td class="rid">R-10</td><td>Proxy attempts and certificate fraud</td><td>Integrity</td><td><span class="chip h">High</span></td><td>Photo binding; supervisor PIN; device binding; randomised variants; time-anomaly flags</td></tr>
+            <tr><td class="rid">R-11</td><td>Santali dialect mismatch causes rejection by users</td><td>Adoption</td><td><span class="chip m">Medium</span></td><td>Record per-region variants; validate with local speakers before pilot, not after</td></tr>
+            <tr><td class="rid">R-12</td><td>Tracking failure in low light, dust or steam</td><td>Technical</td><td><span class="chip m">Medium</span></td><td>Marker tier is robust to poor conditions; surface-first design; torch-assisted capture</td></tr>
+            <tr><td class="rid">R-13</td><td>Thermal throttling and battery drain on mid-range chips</td><td>Technical</td><td><span class="chip m">Medium</span></td><td>4–6 minute modules; baked lighting; LODs; shader pre-warm; adaptive resolution</td></tr>
+            <tr><td class="rid">R-14</td><td>Module assets cannot reach devices without connectivity</td><td>Technical</td><td><span class="chip m">Medium</span></td><td>Small base APK; Addressables over VTC Wi-Fi; Wi-Fi Direct device-to-device seeding</td></tr>
+            <tr><td class="rid">R-15</td><td>Worker photos and scores under the DPDP Act 2023</td><td>Legal</td><td><span class="chip m">Medium</span></td><td>Explicit consent flow in the worker's language; on-device photo hashing; retention limits; named data fiduciary</td></tr>
+            <tr><td class="rid">R-16</td><td>Generic content diverges from site-specific SOPs</td><td>Content</td><td><span class="chip m">Medium</span></td><td>Per-site SOP overlay; named approver per content version recorded on the certificate</td></tr>
+            <tr><td class="rid">R-17</td><td>Signing key compromise invalidates certificates</td><td>Security</td><td><span class="chip s">Low</span></td><td>Keys in Android Keystore; per-site rotation; revocation list; blast radius limited to one site</td></tr>
+            <tr><td class="rid">R-18</td><td>Live AR demo fails during judging</td><td>Project</td><td><span class="chip h">High</span></td><td>Rehearsed Tier-2 fallback as a demo beat; printed marker; second device; recorded backup</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>If asked for just one:</strong> R-03, negative transfer. It is the risk that makes the
+        product actively harmful rather than merely ineffective, and naming it first shows you are thinking
+        about the worker rather than the score.</p>
+    </section>
+
+    <!-- ============ 08 ============ -->
+    <section id="improve">
+      <div class="sec-head"><span class="sec-num">08</span><h2>Improvements</h2></div>
+      <p class="sec-sub">Sequenced by what it would take to earn the right to do it. Two of these — incident-driven
+        content and the state hazard map — are worth leading with, because they change what the product
+        <em>is</em>.</p>
+
+      <div class="phase now">
+        <h3>Before the finale</h3>
+        <p class="when">Days · visible to judges</p>
+        <ul>
+          <li>Get Tier-2 marker fallback genuinely working and rehearse forcing it live — it doubles as demo
+            insurance and as your best technical answer</li>
+          <li>Put one real worker in the demo video, speaking, in his own language. One authentic face
+            outperforms any amount of 3D polish</li>
+          <li>Make the QR verification scannable by a judge's own phone, not just your second device</li>
+          <li>Have a native Santali speaker check your audio for dialect before you record it into the build</li>
+          <li>Print the risk register and the fact sheet. Handing over a document mid-answer lands
+            disproportionately well</li>
+        </ul>
+      </div>
+
+      <div class="phase next">
+        <h3>Pilot phase</h3>
+        <p class="when">3–6 months · earns the regulatory path</p>
+        <ul>
+          <li><strong>Spaced micro-drills.</strong> Push a 90-second refresher weekly instead of one 12-day
+            course a year. This is the single highest-value pedagogical change available, it directly attacks
+            the forgetting curve, and it turns a one-off purchase into a retained product</li>
+          <li>Run the validation study in B12 and publish the result whichever way it goes</li>
+          <li>Gate-pass integration at one mine — proves the distribution mechanism works</li>
+          <li>Ho, Mundari and Kurukh audio; supervisor app for co-signing and crew management</li>
+          <li>Wi-Fi Direct peer seeding for sites with genuinely zero connectivity</li>
+          <li>DGMS regional engagement on what a competency-based record would need to contain</li>
+        </ul>
+      </div>
+
+      <div class="phase later">
+        <h3>Beyond</h3>
+        <p class="when">6–24 months · changes what the product is</p>
+        <ul>
+          <li><strong>Incident-driven content.</strong> When a real accident happens in the region, ship a
+            module reconstructing it within 72 hours. Nothing in the current system can do this, the content
+            writes itself from the investigation report, and the relevance to workers who know the site is
+            absolute</li>
+          <li><strong>The state hazard map.</strong> Aggregated, anonymised assessment data shows which
+            hazards workers systematically get wrong, by sector and district. That is a safety-intelligence
+            product for the state that no inspection regime currently produces — and it is a far larger idea
+            than the training app that generates it</li>
+          <li>On-device hazard recognition so the AR becomes site-aware rather than scripted</li>
+          <li>Propose a competency-based certification standard to DGMS — the long game, and the one that
+            would actually change outcomes</li>
+          <li>Extend beyond mining into construction and small-scale manufacturing, where the same contract
+            labour dynamics apply</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 09 ============ -->
+    <section id="why">
+      <div class="sec-head"><span class="sec-num">09</span><h2>Why not before</h2></div>
+      <p class="sec-sub">The honest answer starts with a concession, which is what makes the rest of it
+        credible.</p>
+
+      <div class="say"><span class="say-tag">Open with</span><div>
+        <p>"Parts of it <em>have</em> been built — there are real VR mine-safety simulators in India today, and
+          DGMS has required simulator training for heavy machinery operators since 2011. What hasn't been built
+          is the version that reaches the man who's been on site eleven days. Five things had to be true at the
+          same time, and they only recently all became true."</p>
+      </div></div>
+
+      <div class="forces">
+        <div class="force">
+          <span class="tag">Force 1 · Technical</span>
+          <h3>The hardware only just arrived</h3>
+          <p>Markerless AR on a sub-₹15,000 Android phone is recent. Before that, "AR training" meant a
+            headset, which meant a fixed installation, which meant only large employers. The device in the
+            worker's pocket became capable roughly five years ago, not twenty.</p>
+        </div>
+        <div class="force">
+          <span class="tag">Force 2 · Regulatory</span>
+          <h3>The law rewards attendance, not understanding</h3>
+          <p>Statutory training is counted in days at a centre. If compliance is discharged by sitting for
+            twelve days, there is no regulatory value in proving comprehension — so nobody funded a tool that
+            proves it. Circular 04/2011 cracked the door for machinery simulators and no further.</p>
+        </div>
+        <div class="force">
+          <span class="tag">Force 3 · Economic</span>
+          <h3>The highest-risk worker is nobody's budget</h3>
+          <p>The principal employer points to the contractor; the contractor minimises cost; the worker
+            rotates out before anyone invests in him. The party bearing the risk is not the party paying for
+            training. That externality, not technology, is why the gap persisted.</p>
+        </div>
+        <div class="force">
+          <span class="tag">Force 4 · Linguistic</span>
+          <h3>Santali is invisible to tooling</h3>
+          <p>Roughly 7.6 million speakers, a scheduled language since 2003 — and still no production
+            text-to-speech, no reliable system font for Ol Chiki, and about half of speakers not reading the
+            script. Every localisation shortcut fails; you have to record humans. Nobody does that for a
+            market that cannot pay.</p>
+        </div>
+        <div class="force">
+          <span class="tag">Force 5 · Structural</span>
+          <h3>Vendors optimised for the wrong buyer</h3>
+          <p>Enterprise VR economics push towards large public-sector accounts and fixed installations. The
+            long tail of small mines and mica units is harder to sell to, cheaper per seat, and therefore
+            systematically skipped — not because it's unimportant, but because it's unprofitable at that cost
+            structure.</p>
+        </div>
+        <div class="force">
+          <span class="tag">Force 6 · Infrastructural</span>
+          <h3>Nobody owned the verification problem</h3>
+          <p>A paper certificate with no comprehension check was a tolerated gap because there was no cheap,
+            offline-verifiable credential primitive in common use. India normalised exactly that pattern —
+            signed QR, verified with the radio off — at national scale only a few years ago.</p>
+        </div>
+      </div>
+
+      <div class="say"><span class="say-tag">Close with</span><div>
+        <p>"So it isn't that nobody thought of AR safety training. It's that until recently you couldn't run
+          it on a worker's own phone, there was no regulatory reason to measure understanding, no one was
+          paying for the workers who need it most, the language was economically invisible, and there was no
+          standard way to prove any of it offline. Those five things are now solvable at once. That's the
+          window we're building in."</p>
+      </div></div>
+    </section>
+
+    <!-- ============ 10 ============ -->
+    <section id="landmines">
+      <div class="sec-head"><span class="sec-num">10</span><h2>Landmines</h2></div>
+      <p class="sec-sub">Things that cost teams the round. Most are said casually, in the last minute, by
+        whoever is least prepared.</p>
+
+      <div class="say no"><span class="say-tag">Never say</span><div>
+        <p><strong>"This replaces DGMS-mandated training."</strong> It doesn't, it legally can't, and a
+          regulator on the panel will end the conversation there.</p>
+      </div></div>
+      <div class="say no"><span class="say-tag">Never say</span><div>
+        <p><strong>"Classroom retention is under 20%."</strong> Traces to the learning pyramid, which has no
+          verifiable source. Use the AR meta-analysis instead — it's real and it's stronger.</p>
+      </div></div>
+      <div class="say no"><span class="say-tag">Never say</span><div>
+        <p><strong>"We'll store certificates on blockchain."</strong> Adds a network dependency to a system
+          defined by having no network. A signature is the better engineering answer and a technical judge
+          knows it.</p>
+      </div></div>
+      <div class="say no"><span class="say-tag">Never say</span><div>
+        <p><strong>"Workers use it underground."</strong> Volunteers a safety and legal violation you weren't
+          asked about.</p>
+      </div></div>
+      <div class="say no"><span class="say-tag">Never say</span><div>
+        <p><strong>"It's AI-powered."</strong> Not unless you can immediately name the model, the training
+          data and what it does. Vague AI claims invite a line of questioning you will lose.</p>
+      </div></div>
+      <div class="say no"><span class="say-tag">Never say</span><div>
+        <p><strong>"It will reduce accidents by 40%."</strong> You have no basis for a number. Claim the
+          mechanism, not the outcome, and describe the study that would establish it.</p>
+      </div></div>
+      <div class="say no"><span class="say-tag">Never demo</span><div>
+        <p><strong>On a flagship phone.</strong> The first thing a technical judge notices, and it
+          undermines the entire accessibility premise. Demo on the cheapest device that runs it.</p>
+      </div></div>
+      <div class="say no"><span class="say-tag">Never show</span><div>
+        <p><strong>A slide with forty features.</strong> Two working modules demonstrated end-to-end beat
+          five described. Depth reads as real; breadth reads as a mockup.</p>
+      </div></div>
+    </section>
+
+    <!-- ============ 11 ============ -->
+    <section id="facts">
+      <div class="sec-head"><span class="sec-num">11</span><h2>Fact sheet</h2></div>
+      <p class="sec-sub">Verified points you can cite by name. Attribution matters more than the number — a
+        judge remembers the team that said "Circular 04 of 2011" rather than "there are regulations".</p>
+
+      <h4>Regulatory</h4>
+      <ul>
+        <li><strong>Mines Act 1952</strong> and the <strong>Mines Vocational Training Rules 1966</strong>
+          govern statutory training; basic training is measured in days at a recognised centre, with special
+          training for underground, gassy seams, timbering and explosives.</li>
+        <li><strong>DGMS Circular 04/2011</strong> requires simulator-based training for heavy earth-moving
+          machinery operators — your precedent that simulation is an accepted modality in Indian mining law.</li>
+        <li>Deploying a simulator does <strong>not</strong> by itself discharge statutory obligations;
+          alignment requires mapping to site SOPs and the existing vocational-training framework. Positioning
+          as a supplement is not modesty, it is accuracy.</li>
+        <li><strong>Factories Act 1948</strong> covers the steel and mica units; <strong>DPDP Act 2023</strong>
+          governs worker photographs, consent and retention.</li>
+      </ul>
+
+      <h4>Evidence</h4>
+      <ul>
+        <li><strong>Safety Science (2024)</strong>, systematic review and meta-analysis of 37 AR safety-training
+          papers, 2014–2024: AR outperformed traditional video on knowledge retention, long-term self-efficacy
+          and instruction quality — but showed <em>no significant difference in knowledge acquisition</em>.
+          Cite both halves; the honesty is the point.</li>
+        <li>The <strong>learning pyramid</strong> retention percentages have no traceable primary source and
+          were never part of Edgar Dale's Cone of Experience. The underlying claim that active practice beats
+          passive instruction is separately well supported — use that instead.</li>
+      </ul>
+
+      <h4>Language</h4>
+      <ul>
+        <li>Santali: roughly <strong>7.6 million speakers</strong> (2011 Census), concentrated in Jharkhand,
+          West Bengal, Odisha and Assam; <strong>Eighth Schedule</strong> language since 2003.</li>
+        <li>Ol Chiki was created in 1925 — Santali was an oral language before that — and speaker literacy is
+          around <strong>53%</strong>. Text-only localisation therefore misses roughly half the intended
+          audience, which is the argument for audio-first.</li>
+        <li>Unicode block U+1C50–U+1C7F, fully assigned since Unicode 5.1. Noto Sans Ol Chiki exists but is
+          <strong>not present on most Android devices by default</strong> — bundle it.</li>
+      </ul>
+
+      <h4>Technical</h4>
+      <ul>
+        <li>ARCore certification is per-device, granted after Google validates camera, IMU and CPU — it is an
+          allow-list, so Android version alone does not predict support. Marking ARCore "optional" lets the
+          app install on unsupported devices but can leave a black screen if you don't handle the fallback
+          yourself.</li>
+      </ul>
+
+      <h4>Landscape</h4>
+      <ul>
+        <li>Indian mining is already adopting immersive training: Tata Projects has built VR safety modules;
+          DGMS-aligned VR blasting simulators are commercially available; MINING-VIRTUAL is a published VR
+          serious game for underground occupational health and safety. Know these by name — being unaware of
+          your own landscape is a worse answer than having competitors.</li>
+      </ul>
+
+      <h4>Sources</h4>
+      <ul class="sources">
+        <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0925753524002145">Applications and effectiveness of augmented reality in safety training: a systematic literature review and meta-analysis</a> — Safety Science, 2024</li>
+        <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0925753523001686">MINING-VIRTUAL: a VR serious game for occupational health and safety training in underground mines</a> — Safety Science</li>
+        <li><a href="https://vizexperts.com/blog/dgms-vr-blasting-training-indian-mines">DGMS-aligned VR blasting training for Indian mines</a> — including Circular 04/2011 and the limits of VR for statutory compliance</li>
+        <li><a href="https://www.tcs.com/what-we-do/industries/energy-resources-utilities/white-paper/indian-mining-sector-adopting-immersive-technologies">Indian mining sector adopting immersive technologies</a> — TCS</li>
+        <li><a href="https://www.tatabex.com/assessments/safety-excellence/safety/tata-projects-vr-project-transforms-industrial-safety-training">Tata Projects VR industrial safety training</a></li>
+        <li><a href="https://dgms.gov.in/writereaddata/UploadFile/MineVocational966.pdf">Mines Vocational Training Rules, 1966</a> — DGMS</li>
+        <li><a href="https://developers.google.com/ar/devices">ARCore supported devices</a> — Google</li>
+        <li><a href="https://en.wikipedia.org/wiki/Santali_language">Santali language</a> and <a href="https://en.wikipedia.org/wiki/Ol_Chiki_script">Ol Chiki script</a> — speaker numbers, literacy, script history</li>
+        <li><a href="https://fonts.google.com/noto/specimen/Noto+Sans+Ol+Chiki">Noto Sans Ol Chiki</a> — Google Fonts</li>
+        <li><a href="https://idtips.substack.com/p/sunday-l-and-d-myths-7-dales-cone">Dale's Cone and the myth of retention percentages</a>, and <a href="https://www.peoplematters.in/article/training-development/the-myth-of-the-dales-cone-of-learning-17104">The myth of Dale's Cone of Learning</a></li>
+        <li><a href="https://dgms.gov.in/UserView/index?mid=1289">DGMS fatality information</a> — for current accident figures; verify the Jharkhand-specific numbers against the source before quoting them on a slide</li>
+      </ul>
+
+      <div class="note">
+        <span class="lbl">Before you cite the accident figures</span>
+        <p>The 48-fatalities figure comes from the problem statement, not from a source we could open — the
+          DGMS site was unreachable during this research. National figures we did find (38 fatal accidents in
+          coal mines in 2023, 38 in 2024) are of a different order, so the 48 is presumably Jharkhand across
+          all mine types and both years, or from a different counting basis. Pull the exact number and basis
+          from the DGMS fatality portal yourself before it goes on a slide, and say which basis you're using.
+          A judge from DGMS knows these numbers.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Compiled for the SIH problem statement <em>AR-Based Vocational Training Simulator for Industrial
+        Safety in Jharkhand's Mining &amp; Manufacturing Sector</em>. Claims in the fact sheet are sourced
+        above; everything in the pitch, risk and roadmap sections is judgement, not fact — argue with it.</p>
+    </footer>
+  </main>
+</div>
