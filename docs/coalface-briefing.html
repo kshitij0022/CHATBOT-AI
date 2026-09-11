@@ -1,0 +1,577 @@
+<title>Coalface Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+  :root{
+    --paper:#F2F1EC; --surface:#FBFAF7; --surface-2:#E9E7E0;
+    --ink:#15171B; --ink-2:#545A64; --ink-3:#7B828D;
+    --rule:#DCD9D1; --rule-2:#C6C2B7;
+    --accent:#18477E; --accent-soft:#E2E9F3;
+    --crit:#A31D11; --crit-soft:#F6E2DF;
+    --warn:#84560A; --warn-soft:#F5E9CF;
+    --safe:#0F6743; --safe-soft:#DBECE3;
+    --dis:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0F1115; --surface:#171A1F; --surface-2:#1E2228;
+      --ink:#EAE8E3; --ink-2:#A7ADB7; --ink-3:#7C838E;
+      --rule:#282C33; --rule-2:#393E47;
+      --accent:#85AEE1; --accent-soft:#192533;
+      --crit:#EB8476; --crit-soft:#2D1917;
+      --warn:#E0B560; --warn-soft:#2A2214;
+      --safe:#72C29A; --safe-soft:#14261D;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0F1115; --surface:#171A1F; --surface-2:#1E2228;
+    --ink:#EAE8E3; --ink-2:#A7ADB7; --ink-3:#7C838E;
+    --rule:#282C33; --rule-2:#393E47;
+    --accent:#85AEE1; --accent-soft:#192533;
+    --crit:#EB8476; --crit-soft:#2D1917;
+    --warn:#E0B560; --warn-soft:#2A2214;
+    --safe:#72C29A; --safe-soft:#14261D;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:17px; line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding-inline:20px; padding-block:0 80px}
+
+  header.mast{padding-block:44px 24px; border-bottom:2px solid var(--ink)}
+  .eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin:0 0 14px}
+  h1{font-family:var(--dis); font-weight:700; font-size:clamp(33px,6.4vw,52px); line-height:1.02; letter-spacing:-.025em; margin:0 0 14px; text-wrap:balance}
+  .stand{font-size:clamp(17px,2.3vw,19.5px); color:var(--ink-2); margin:0; max-width:62ch}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; font-family:var(--mono); font-size:11.5px}
+  .meta span{border:1px solid var(--rule-2); background:var(--surface); border-radius:2px; padding:3px 8px; color:var(--ink-2)}
+
+  section{padding-block:44px; border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:none}
+  .sh{display:flex; align-items:baseline; gap:12px; margin-bottom:6px; flex-wrap:wrap}
+  .sh .n{font-family:var(--mono); font-size:12px; color:var(--accent); padding-top:3px}
+  h2{font-family:var(--dis); font-weight:700; font-size:clamp(24px,3.8vw,32px); letter-spacing:-.02em; margin:0; line-height:1.12; text-wrap:balance}
+  .sub{color:var(--ink-2); margin:0 0 26px; max-width:66ch; font-size:16.5px}
+  h3{font-family:var(--dis); font-weight:600; font-size:19px; margin:34px 0 12px; letter-spacing:-.01em}
+  h4{font-family:var(--mono); font-weight:500; font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); margin:28px 0 12px}
+  p{margin:0 0 14px; max-width:68ch}
+  ul{margin:0 0 14px; padding-left:21px; max-width:68ch}
+  li{margin-bottom:7px}
+  li::marker{color:var(--ink-3)}
+  strong{font-weight:600}
+  a{color:var(--accent)}
+  code,.num{font-family:var(--mono); font-size:.88em; font-variant-numeric:tabular-nums}
+
+  /* ---- definition rows ---- */
+  .defs{border-top:1px solid var(--rule)}
+  .def{
+    display:grid; grid-template-columns:1fr; gap:2px 22px;
+    padding:14px 0; border-bottom:1px solid var(--rule);
+  }
+  @media (min-width:700px){.def{grid-template-columns:190px minmax(0,1fr)}}
+  .def dt{font-family:var(--dis); font-weight:600; font-size:16.5px; letter-spacing:-.006em}
+  .def dt .alt{display:block; font-family:var(--mono); font-weight:400; font-size:11.5px; color:var(--ink-3); margin-top:2px}
+  .def dd{margin:0; font-size:16.5px; color:var(--ink-2)}
+  .def dd b{color:var(--ink); font-weight:600}
+
+  /* ---- legal ladder ---- */
+  .ladder{margin:0 0 18px}
+  .rung{
+    border-left:2px solid var(--rule-2); background:var(--surface);
+    padding:13px 16px; margin:0 0 6px; border-radius:0 2px 2px 0;
+  }
+  .rung.t1{margin-left:12px} .rung.t2{margin-left:24px} .rung.t3{margin-left:36px}
+  @media (min-width:620px){
+    .rung.t1{margin-left:26px} .rung.t2{margin-left:52px} .rung.t3{margin-left:78px}
+  }
+  .rung.here{border-left-color:var(--accent); border-left-width:4px; background:var(--accent-soft)}
+  .rung .lv{font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3); display:block; margin-bottom:3px}
+  .rung.here .lv{color:var(--accent)}
+  .rung h5{font-family:var(--dis); font-weight:600; font-size:16.5px; margin:0 0 4px; letter-spacing:-.008em}
+  .rung p{margin:0; font-size:15.5px; color:var(--ink-2); max-width:none}
+
+  /* ---- tables ---- */
+  .scroller{overflow-x:auto; border:1px solid var(--rule); background:var(--surface); margin:0 0 18px}
+  table{border-collapse:collapse; width:100%; min-width:620px; font-size:15.5px}
+  th,td{text-align:left; padding:11px 13px; border-bottom:1px solid var(--rule); vertical-align:top}
+  th{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:500; background:var(--surface-2)}
+  tr:last-child td{border-bottom:none}
+  td.k{font-family:var(--dis); font-weight:600; font-size:15px}
+  td.v{font-family:var(--mono); font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--accent)}
+  .chip{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:2px 7px; border-radius:2px; white-space:nowrap}
+  .chip.y{background:var(--safe-soft); color:var(--safe)}
+  .chip.n{background:var(--crit-soft); color:var(--crit)}
+  .chip.c{background:var(--warn-soft); color:var(--warn)}
+
+  /* ---- say/dont ---- */
+  .swap{display:grid; gap:0; border:1px solid var(--rule); background:var(--surface); margin:0 0 18px}
+  .swap-row{display:grid; grid-template-columns:1fr; gap:4px 16px; padding:13px 16px; border-bottom:1px solid var(--rule)}
+  @media (min-width:640px){.swap-row{grid-template-columns:1fr 1fr}}
+  .swap-row:last-child{border-bottom:none}
+  .bad,.good{display:flex; gap:9px; align-items:baseline; font-size:16px}
+  .bad{color:var(--ink-3); text-decoration:line-through; text-decoration-color:var(--crit); text-decoration-thickness:1px}
+  .good{color:var(--ink); font-weight:600; font-family:var(--dis); font-size:15.5px}
+  .swap-why{grid-column:1/-1; font-size:15px; color:var(--ink-2); margin-top:4px}
+
+  /* ---- notes ---- */
+  .note{background:var(--warn-soft); border:1px solid var(--warn); padding:16px 18px; margin:0 0 18px; border-radius:3px; max-width:68ch}
+  .note .lbl{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--warn); display:block; margin-bottom:7px}
+  .note p{margin:0 0 10px; font-size:16px}
+  .note p:last-child{margin:0}
+  .danger{background:var(--crit-soft); border-color:var(--crit)}
+  .danger .lbl{color:var(--crit)}
+
+  .card{border:1px solid var(--rule-2); border-top:3px solid var(--accent); background:var(--surface); padding:19px 20px; margin:0 0 16px}
+  .card h4{font-family:var(--dis); font-weight:700; font-size:17.5px; margin:0 0 8px; letter-spacing:-.012em; color:var(--ink); text-transform:none; letter-spacing:-.012em}
+  .card p{margin:0 0 10px; font-size:16px; color:var(--ink-2)}
+  .card p:last-child{margin:0}
+
+  /* ---- ten things ---- */
+  .ten{list-style:none; padding:0; counter-reset:t; max-width:68ch}
+  .ten li{
+    counter-increment:t; display:grid; grid-template-columns:30px 1fr; gap:12px;
+    padding:13px 0; border-bottom:1px solid var(--rule); margin:0; font-size:16.5px;
+  }
+  .ten li::before{
+    content:counter(t,decimal-leading-zero); font-family:var(--mono); font-size:12px;
+    color:var(--accent); padding-top:5px; font-variant-numeric:tabular-nums;
+  }
+
+  footer{padding-block:32px 0; color:var(--ink-3); font-size:15px}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow">Domain briefing · Jagrit · third of three</p>
+    <h1>Coalface Briefing</h1>
+    <p class="stand">The ground under the pitch: how a Jharkhand mine is actually organised, the words that
+      mark you as someone who has done the reading, the real safety content inside your modules, and the
+      numbers you may and may not quote.</p>
+    <div class="meta">
+      <span>Verified, with sources</span>
+      <span>2 unverifiable figures flagged</span>
+      <span>SIH rubric mapped</span>
+    </div>
+  </header>
+
+  <!-- ===== 01 THE GROUND ===== -->
+  <section id="ground">
+    <div class="sh"><span class="n">01</span><h2>The ground</h2></div>
+    <p class="sub">You are pitching about three different industries that happen to share a state. Know which
+      one you're talking about at any moment — the hazards, the employer and the law are all different.</p>
+
+    <h4>Coal — the Dhanbad belt</h4>
+    <dl class="defs">
+      <div class="def"><dt>BCCL<span class="alt">Bharat Coking Coal Ltd</span></dt>
+        <dd>Founded January 1972, headquartered in <b>Dhanbad</b> — the same city as the DGMS. Works the
+          <b>Jharia</b> and Raniganj coalfields, both underground and opencast. India's coking-coal backbone,
+          and the single most relevant employer to your pitch.</dd></div>
+      <div class="def"><dt>CCL<span class="alt">Central Coalfields Ltd</span></dt>
+        <dd>Coal India subsidiary since 1975, based in Jharkhand. Supplies power plants and industry.</dd></div>
+      <div class="def"><dt>ECL<span class="alt">Eastern Coalfields Ltd</span></dt>
+        <dd>Another Coal India subsidiary operating mines in the state.</dd></div>
+      <div class="def"><dt>Tata Steel West Bokaro</dt>
+        <dd>Fully mechanised opencast, around <b>7 million tonnes a year</b>, feeding the steelworks at
+          Jamshedpur. Tata also runs the Noamundi iron ore mine.</dd></div>
+    </dl>
+
+    <h4>Steel</h4>
+    <p>Bokaro Steel Plant (SAIL) and Tata Steel Jamshedpur. These fall under the <strong>Factories Act
+      1948</strong>, not the Mines Act — a distinction worth getting right if a judge asks which law
+      applies. Confined-space entry, hot work and lock-out are the dominant hazards here rather than
+      gas and roof fall.</p>
+
+    <h4>Mica — Koderma and Giridih</h4>
+    <p>These two districts are a <strong>global sourcing hub</strong> for high-quality natural mica used in
+      cosmetics, paints, electronics and automotive. This is the part of your addressable market that
+      nobody else is building for, and it is where the labour conditions are worst: workers are hired on
+      contract and can be paid <strong>30–40% below the mandated minimum wage</strong>. A 2001–02 study in
+      Giridih found respiratory disease among mica workers.</p>
+    <div class="note">
+      <span class="lbl">Handle with care</span>
+      <p>Mica in Jharkhand is strongly associated with child labour in public reporting — an estimated
+        18,000–20,000 child workers across the two districts in 2016. The NCPCR declared Jharkhand's mica
+        mines <strong>child-labour-free on 5 July 2024</strong>.</p>
+      <p>If you raise mica, raise it as an <em>adult contract-worker safety</em> market. Do not build a slide
+        around child labour: it is a different problem, it is politically live, and a Jharkhand government
+        judge will hear it as a criticism of the state rather than a market opportunity.</p>
+    </div>
+  </section>
+
+  <!-- ===== 02 VOCABULARY ===== -->
+  <section id="words">
+    <div class="sh"><span class="n">02</span><h2>Speak the language</h2></div>
+    <p class="sub">Mining has precise job titles defined in law. Using the generic word where a statutory one
+      exists is the fastest way to signal you have read about mines rather than looked at one.</p>
+
+    <h4>Who's who underground</h4>
+    <dl class="defs">
+      <div class="def"><dt>Official</dt>
+        <dd>A legal term, not a vague one. Under the <b>Coal Mines Regulations 2017</b> it means a person
+          appointed in writing to supervise, and expressly includes the assistant manager, ventilation
+          officer, safety officer, sampling in-charge, dust in-charge, overman, sirdar, engineer and
+          surveyor.</dd></div>
+      <div class="def"><dt>Manager</dt>
+        <dd>Holds a statutory Manager's Certificate and carries personal legal liability for safety at the
+          mine. The person whose signature your compliance dashboard ultimately serves.</dd></div>
+      <div class="def"><dt>Overman</dt>
+        <dd>Holds a Manager's or Overman's Certificate, appointed in writing, <b>superior to a sirdar</b>.
+          Supervises a district of the mine.</dd></div>
+      <div class="def"><dt>Mining sirdar</dt>
+        <dd>The first-line statutory supervisor underground — the closest thing to "the man who signs off
+          that the face is safe to work". If your product has a supervisor role, this is often who it
+          really is.</dd></div>
+      <div class="def"><dt>Safety officer</dt>
+        <dd>A statutory appointee, distinct from the manager. Your most likely internal champion and the
+          person who would approve your module content.</dd></div>
+      <div class="def"><dt>Gas tester</dt>
+        <dd>Certified person who must test the methane percentage before entry is permitted in gassy
+          workings. Not a job you can describe as "someone checks the air".</dd></div>
+      <div class="def"><dt>VTC</dt>
+        <dd>Vocational Training Centre — the physical place statutory training happens, run to a prescribed
+          standard. Your distribution point, your Wi-Fi, and your first pilot site.</dd></div>
+    </dl>
+
+    <h4>Say this, not that</h4>
+    <div class="swap">
+      <div class="swap-row">
+        <span class="bad">supervisor</span><span class="good">overman, or mining sirdar</span>
+        <span class="swap-why">Two distinct statutory ranks. Naming the right one shows you know the chain of command.</span>
+      </div>
+      <div class="swap-row">
+        <span class="bad">the mine's safety guy</span><span class="good">the safety officer</span>
+        <span class="swap-why">A statutory appointment with defined duties, not an informal role.</span>
+      </div>
+      <div class="swap-row">
+        <span class="bad">dangerous gas</span><span class="good">firedamp, or inflammable gas</span>
+        <span class="swap-why">"Inflammable gas" is the term the regulations themselves use.</span>
+      </div>
+      <div class="swap-row">
+        <span class="bad">a very gassy mine</span><span class="good">a gassy seam of the third degree</span>
+        <span class="swap-why">A defined legal category with a numeric threshold. See section 04.</span>
+      </div>
+      <div class="swap-row">
+        <span class="bad">the training certificate</span><span class="good">the vocational training record</span>
+        <span class="swap-why">Keeps you clear of implying you issue the statutory certificate. You don't.</span>
+      </div>
+      <div class="swap-row">
+        <span class="bad">mine workers</span><span class="good">persons employed / contract workers</span>
+        <span class="swap-why">"Persons employed" is the statutory phrasing; "contract worker" names your actual target precisely.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 LEGAL STACK ===== -->
+  <section id="law">
+    <div class="sh"><span class="n">03</span><h2>The legal stack</h2></div>
+    <p class="sub">Four layers, and you need to be able to point at where you sit. Most teams can name the Act
+      and nothing below it — which is exactly the layer that decides whether your product is legal,
+      necessary, or irrelevant.</p>
+
+    <div class="ladder">
+      <div class="rung t0">
+        <span class="lv">Layer 1 · Primary legislation</span>
+        <h5>Mines Act 1952 · Factories Act 1948</h5>
+        <p>The Acts. Mines Act governs coal and metalliferous mining; Factories Act governs the steel plants
+          and processing units. Everything below derives authority from these.</p>
+      </div>
+      <div class="rung t1">
+        <span class="lv">Layer 2 · Regulations</span>
+        <h5>Coal Mines Regulations 2017 · Metalliferous Mines Regulations 1961</h5>
+        <p>The operational rulebook — definitions, duties of officials, ventilation, support, explosives.
+          CMR 2017 replaced the long-standing 1957 regulations. This is where "gassy seam of the third
+          degree" and "official" are actually defined.</p>
+      </div>
+      <div class="rung t2">
+        <span class="lv">Layer 3 · Rules</span>
+        <h5>Mines Vocational Training Rules 1966</h5>
+        <p>Your layer. Made under the Mines Act. Prescribes who must be trained, for how long, in what, and
+          what records are kept. Section 05 has the specifics.</p>
+      </div>
+      <div class="rung t3 here">
+        <span class="lv">Layer 4 · Circulars — you are here</span>
+        <h5>DGMS circulars</h5>
+        <p>How the regulator directs practice without amending law. <b>Circular 04/2011</b> requires
+          simulator-based training for heavy earth-moving machinery operators — your precedent that
+          simulation is already an accepted modality. A circular is the realistic route by which AR training
+          gets formally recognised, and it is what you should say you are working towards.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>The sentence that positions you correctly</h4>
+      <p>"We sit at the circular layer, not the rules layer. We're not asking anyone to amend the Vocational
+        Training Rules — we're building the thing a circular could recognise, the way 04/2011 recognised
+        simulators for machinery operators."</p>
+      <p>That single sentence tells a regulator you understand how their instrument actually works, and it
+        makes your ask small and plausible instead of legislative.</p>
+    </div>
+
+    <p><strong>Also in scope:</strong> the <strong>DPDP Act 2023</strong> governs the worker photographs,
+      identifiers and scores you process — you need a consent flow in the worker's own language, retention
+      limits, and a named data fiduciary. And the Mines Rescue Rules govern emergency response, which is
+      adjacent to your fire and gas modules but is not something you should claim to train for.</p>
+  </section>
+
+  <!-- ===== 04 HAZARDS ===== -->
+  <section id="hazards">
+    <div class="sh"><span class="n">04</span><h2>The hazards, precisely</h2></div>
+    <p class="sub">These are the numbers inside your modules. If your app teaches a threshold, you need to
+      know it cold — a wrong figure on screen in front of a mining judge is worse than no figure.</p>
+
+    <h4>Mine gases</h4>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Gas</th><th>Pit name</th><th>Number that matters</th><th>Why it kills</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Methane, CH₄</td><td>Firedamp</td><td class="v">5–14% in air</td><td>Explosive range. Below 5% too lean, above 14% too rich — which is why a ventilation change can walk a lean atmosphere into the explosive band</td></tr>
+          <tr><td class="k">Carbon monoxide, CO</td><td>Whitedamp</td><td class="v">0.1%</td><td>As little as this can cause death within minutes. Colourless, odourless</td></tr>
+          <tr><td class="k">CO₂ + excess N₂</td><td>Blackdamp</td><td class="v">—</td><td>Extinctive rather than toxic — displaces oxygen. Always present where coal is, and hard to detect by senses</td></tr>
+          <tr><td class="k">Post-explosion mix</td><td>Afterdamp</td><td class="v">—</td><td>What remains after a firedamp or coal-dust explosion: CO, CO₂, nitrogen, sometimes H₂S and SO₂, with very little oxygen. Kills the survivors of the blast</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Gassy seam degrees — a defined legal category</h4>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Degree</th><th>Gas in general body of air</th><th>Emission rate per tonne produced</th></tr></thead>
+        <tbody>
+          <tr><td class="k">First</td><td class="v">≤ 0.1%</td><td class="v">≤ 1 m³ / tonne</td></tr>
+          <tr><td class="k">Second</td><td class="v">&gt; 0.1%</td><td class="v">&gt; 1 and ≤ 10 m³ / tonne</td></tr>
+          <tr><td class="k">Third</td><td class="v">—</td><td class="v">&gt; 10 m³ / tonne</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Second degree is met by <em>either</em> condition. These apply to seams below ground, not opencast
+      workings. Being able to say "third degree means emission above ten cubic metres per tonne" is the kind
+      of specificity that ends the question of whether you've done the reading.</p>
+
+    <div class="note danger">
+      <span class="lbl">The constraint your whole design rests on</span>
+      <p>Non-flameproof electronics are restricted in gassy workings for ignition reasons. A phone is
+        non-flameproof. This is why your training is <strong>surface-only by design</strong> — VTC, pit-top,
+        rest shelter, start of shift — and why the app should geofence and refuse to start in a restricted
+        zone.</p>
+      <p>Say this before you are asked. Volunteering it reads as competence; conceding it under questioning
+        reads as an oversight you hadn't considered.</p>
+    </div>
+
+    <h4>Self-rescuers</h4>
+    <p>An <strong>SCSR</strong> — self-contained self-rescuer — is closed-circuit breathing apparatus with a
+      portable oxygen source, for atmospheres that are oxygen-deficient or CO-contaminated. Filter
+      self-rescuers work differently: they oxidise carbon monoxide to the less toxic dioxide, so they are
+      useless where oxygen itself is short. <strong>Donning drill under time pressure is an excellent AR
+      module</strong> — it is pure spatial-procedural learning, which is exactly where the evidence says AR
+      beats video, and it needs no hazard simulation to be realistic.</p>
+  </section>
+
+  <!-- ===== 05 MODULE CONTENT ===== -->
+  <section id="modules">
+    <div class="sh"><span class="n">05</span><h2>What's inside your modules</h2></div>
+    <p class="sub">Judges ask "what does the training actually teach?" and most teams answer "fire safety".
+      Answer with the procedure and the thresholds instead.</p>
+
+    <h3>Module 1 · Fire and explosion response</h3>
+    <p>Three scored components: <strong>extinguisher selection</strong>, <strong>the PASS sequence</strong>
+      — Pull the pin, Aim at the base, Squeeze, Sweep — and <strong>evacuation routing</strong>. Selection is
+      the part workers most often get wrong, and it is the part that is genuinely dangerous to get wrong.</p>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Class</th><th>Fuel</th><th>Use</th><th>Never</th></tr></thead>
+        <tbody>
+          <tr><td class="k">A</td><td>Wood, paper, cloth, rubber</td><td>Water, foam, or ABC dry powder</td><td>—</td></tr>
+          <tr><td class="k">B</td><td>Petrol, diesel, oils, solvents, paint</td><td>CO₂, foam, or dry powder</td><td>Water jet</td></tr>
+          <tr><td class="k">C</td><td>Flammable gases</td><td>Dry powder; isolate the supply first</td><td>—</td></tr>
+          <tr><td class="k">D</td><td>Combustible metals</td><td>Special metal-fire powder</td><td>Water — reacts violently</td></tr>
+          <tr><td class="k">Electrical</td><td>Live equipment under load</td><td>CO₂ or clean agent — non-conductive</td><td>Water or foam</td></tr>
+          <tr><td class="k">F / K</td><td>Cooking oils and fats</td><td>Wet chemical</td><td>Water — causes boil-over</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Indian practice here is codified in <strong>IS 2190</strong> (code of practice for selection,
+      installation and maintenance) alongside IS 15683. Naming the standard rather than describing it
+      generically is worth doing once in the pitch.</p>
+
+    <h3>Module 2 · Gas leak and confined space</h3>
+    <p>The scored procedure is a sequence, and the sequence itself is the assessment. Getting the
+      <em>order</em> of gas testing wrong is a classic real-world fatality cause, which makes it ideal
+      content for an engine that scores order rather than facts.</p>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Step</th><th>What</th><th>Threshold</th></tr></thead>
+        <tbody>
+          <tr><td class="v">1</td><td class="k">Permit to work issued</td><td>Documents the space, purpose, duration, hazards, readings, rescue plan and authorised persons</td></tr>
+          <tr><td class="v">2</td><td class="k">Isolate and lock out</td><td>All electrical, mechanical, hydraulic and pneumatic sources locked and tagged; lines blanked or double-block-and-bleed; zero-energy state verified</td></tr>
+          <tr><td class="v">3</td><td class="k">Test oxygen — first</td><td class="v">19.5 – 23.5%</td></tr>
+          <tr><td class="v">4</td><td class="k">Test combustibles — second</td><td class="v">&lt; 10% LEL</td></tr>
+          <tr><td class="v">5</td><td class="k">Test toxics — third</td><td>CO, H₂S, SO₂ against their own limits</td></tr>
+          <tr><td class="v">6</td><td class="k">Attendant posted, entry logged</td><td>The buddy system — the attendant never enters</td></tr>
+          <tr><td class="v">7</td><td class="k">Continuous monitoring</td><td>Throughout occupancy, not just at entry</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h4>Why this module is your best demo after fire</h4>
+      <p>It has a strict order, a posted attendant who must <em>not</em> enter, and numeric gates. All three
+        are things a paper test cannot assess and a state machine can. When a judge asks what your assessment
+        engine does that a quiz doesn't, this is the example to give.</p>
+    </div>
+
+    <h4>The remaining three domains</h4>
+    <p><strong>Machinery guarding and lock-out</strong> — LOTO applies here in its own right, and it is more
+      factual than spatial, so it needs more narration and less AR. <strong>Electrical and work at
+      height.</strong> <strong>Haulage and transport</strong>, which in opencast mining is where a large share
+      of injuries actually occur. Be able to name all five; be honest that you built two.</p>
+  </section>
+
+  <!-- ===== 06 TRAINING LAW ===== -->
+  <section id="mvt">
+    <div class="sh"><span class="n">06</span><h2>What the training rules require</h2></div>
+    <p class="sub">The Mines Vocational Training Rules 1966 are the thing you are supplementing. Know their
+      shape, and be honest about where your knowledge of them stops.</p>
+
+    <dl class="defs">
+      <div class="def"><dt>Rule 6<span class="alt">Initial training</span></dt>
+        <dd>A person to be employed <b>below ground</b> must, before employment, undergo theoretical and
+          gallery training per the Second Schedule <b>and</b> practical training on actual operations for
+          <b>not less than 12 working days</b>. Surface and opencast workers undergo the course specified in
+          the applicable chapter.</dd></div>
+      <div class="def"><dt>Rule 7<span class="alt">Previously employed</span></dt>
+        <dd>Additional training is required when conditions change — moving from surface or opencast to
+          below ground, or from a non-gassy mine to different working conditions. <b>This is your
+          product's sharpest legitimate use case:</b> a worker transferring into more hazardous conditions
+          needs training <em>now</em>, not at the next scheduled course.</dd></div>
+      <div class="def"><dt>Rules 8–11<span class="alt">Refresher</span></dt>
+        <dd>Chapter IV covers refresher training. Refresher is required where a person has been absent from
+          mines for <b>one year or more</b> before re-employment.</dd></div>
+      <div class="def"><dt>Records</dt>
+        <dd>The rules prescribe registers and forms. Your dashboard's export should target these formats
+          rather than inventing its own — the value is in feeding the register that already exists.</dd></div>
+    </dl>
+
+    <div class="note">
+      <span class="lbl">Where my sourcing stops</span>
+      <p>The DGMS site was unreachable throughout this research, so the above comes from secondary sources.
+        The 12-working-days practical figure for underground employment is well attested; the exact
+        day-counts for surface and opencast courses, and the precise refresher durations, I could not verify
+        to primary text.</p>
+      <p>Before the finale, get the bare rules and read Chapters III and IV yourself. If a judge asks for a
+        day-count you haven't verified, say "twelve working days practical for underground under Rule 6 —
+        I'd want to check the surface figure rather than guess." That answer scores better than a confident
+        wrong number.</p>
+    </div>
+  </section>
+
+  <!-- ===== 07 NUMBERS ===== -->
+  <section id="numbers">
+    <div class="sh"><span class="n">07</span><h2>Numbers</h2></div>
+    <p class="sub">Every figure you might reach for, and whether you may. A quotable number said with its
+      source beats three said vaguely.</p>
+
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Figure</th><th>What it is</th><th>Use it?</th></tr></thead>
+        <tbody>
+          <tr><td class="v">5–14%</td><td>Methane explosive range in air</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">0.1%</td><td>CO concentration that can kill in minutes</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">&gt;10 m³/t</td><td>Gassy seam, third degree — emission per tonne</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">19.5–23.5%</td><td>Safe oxygen band for confined space entry</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">&lt;10% LEL</td><td>Flammable gas limit for entry</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">12 days</td><td>Minimum practical training, underground, Rule 6</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">04/2011</td><td>DGMS circular mandating HEMM simulator training</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">7.6 million</td><td>Santali speakers, 2011 Census</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">~53%</td><td>Santali speaker literacy — the audio-first argument</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">2003</td><td>Santali added to the Eighth Schedule</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">1925</td><td>Ol Chiki created; Santali was oral before it</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">37 papers</td><td>Safety Science 2024 AR meta-analysis, 2014–2024</td><td><span class="chip y">Quote</span></td></tr>
+          <tr><td class="v">30–40%</td><td>Below-minimum-wage gap for mica contract workers</td><td><span class="chip c">Careful</span></td></tr>
+          <tr><td class="v">7 Mtpa</td><td>Tata Steel West Bokaro opencast output</td><td><span class="chip c">Careful</span></td></tr>
+          <tr><td class="v">48</td><td>Fatal mine accidents, Jharkhand 2022–23</td><td><span class="chip n">Verify first</span></td></tr>
+          <tr><td class="v">&lt;20%</td><td>Classroom retention after one week</td><td><span class="chip n">Never</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note danger">
+      <span class="lbl">The two you must handle deliberately</span>
+      <p><strong>48 fatalities.</strong> It comes from the problem statement and I could not open DGMS to
+        confirm its basis. National figures that are available — 38 fatal accidents in coal mines in 2023,
+        38 in 2024 — are a different order, so the 48 is presumably Jharkhand across all mine types, or a
+        different counting basis, or a different period. Pull it from the DGMS fatality portal and state the
+        basis when you use it.</p>
+      <p><strong>Retention below 20%.</strong> Traces to the learning pyramid, whose percentages have no
+        traceable primary source and were never part of Edgar Dale's Cone of Experience. It is in the problem
+        statement; leave it out of your pitch. If challenged, saying you deliberately excluded it is the
+        strongest research signal you have.</p>
+    </div>
+  </section>
+
+  <!-- ===== 08 RUBRIC ===== -->
+  <section id="rubric">
+    <div class="sh"><span class="n">08</span><h2>How you're actually scored</h2></div>
+    <p class="sub">Judges score against a rubric, not against how much they liked you. Knowing the criteria
+      lets you make sure each one is explicitly fed rather than hoping it's implied.</p>
+
+    <p>The published criteria include <strong>novelty of the idea, complexity, clarity and detail, feasibility,
+      practicability, sustainability, scale of impact, user experience, and potential for future work</strong>.
+      Scoring is typically 1–20 per criterion, weighted into a total out of 100, across multiple rounds.</p>
+
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Criterion</th><th>What feeds it in your pitch</th><th>Weak spot to shore up</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Novelty</td><td>Three-tier AR degradation; audio-first Santali; offline signed credential</td><td>AR training itself is not novel — lead with the reach and the credential, not the AR</td></tr>
+          <tr><td class="k">Complexity</td><td>Assessment state machine, Ed25519 offline verification, append-only sync</td><td>Say these out loud in beat 4; complexity you don't mention scores zero</td></tr>
+          <tr><td class="k">Clarity &amp; detail</td><td>Real thresholds, real circular numbers, real statutory roles</td><td>This whole document is the answer — use the specifics</td></tr>
+          <tr><td class="k">Feasibility</td><td>Running APK on a mid-range phone, offline, in front of them</td><td>Demo on the cheapest device you own, never a flagship</td></tr>
+          <tr><td class="k">Practicability</td><td>Gate-pass distribution; supplement not replacement; VTC as pilot site</td><td>Most teams have no distribution answer at all — yours is a differentiator</td></tr>
+          <tr><td class="k">Sustainability</td><td>DMF, CSR §135, JSDM, per-worker licence</td><td>Name a specific funding instrument, not "government support"</td></tr>
+          <tr><td class="k">Scale of impact</td><td>Contract workers across coal, steel and mica; language architecture</td><td>Quantify the reachable population, don't just say "lakhs of workers"</td></tr>
+          <tr><td class="k">User experience</td><td>Zero text entry, three taps, icon and voice, supervisor-assisted first run</td><td>Show the Santali audio playing — don't describe it</td></tr>
+          <tr><td class="k">Future work</td><td>Incident-driven modules in 72 hours; the state hazard map</td><td>These two are your biggest ideas — don't leave them in the appendix</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>The two criteria most teams leave empty</h4>
+      <p><strong>Practicability</strong> and <strong>sustainability</strong>. Almost every team can demo
+        something; almost none can say how it reaches a worker or who pays for it next year. Your gate-pass
+        mechanism and your four funding routes are worth more marks than another feature, and they cost
+        fifteen seconds of pitch time.</p>
+    </div>
+  </section>
+
+  <!-- ===== 09 TEN THINGS ===== -->
+  <section id="ten">
+    <div class="sh"><span class="n">09</span><h2>If you remember ten things</h2></div>
+    <p class="sub">The night before, read only this.</p>
+
+    <ol class="ten">
+      <li>You <strong>supplement</strong> statutory training, you never replace it. Say it before you're asked.</li>
+      <li><strong>DGMS Circular 04/2011</strong> already requires simulators for machinery operators — simulation is accepted in Indian mining law.</li>
+      <li>Phones are non-flameproof, so training is <strong>surface-only by design</strong>: VTC, pit-top, rest shelter, start of shift.</li>
+      <li>ARCore is a per-device <strong>allow-list</strong>, not an Android version floor — hence three tiers, same rubric, same certificate.</li>
+      <li>Santali: <strong>7.6 million speakers, ~53% literacy, no production text-to-speech</strong>. Audio-first isn't a feature, it's the only thing that works.</li>
+      <li>The 2024 meta-analysis says AR wins on <strong>retention and self-efficacy, not knowledge acquisition</strong> — so AR for spatial procedure, audio for facts.</li>
+      <li><strong>Firedamp 5–14%. Oxygen 19.5–23.5%. Third degree is above 10 m³ per tonne.</strong> Know them cold.</li>
+      <li>The statutory ranks are <strong>manager, overman, mining sirdar, safety officer</strong> — not "supervisor".</li>
+      <li>Never quote the <strong>20% retention</strong> figure, and verify the <strong>48 fatalities</strong> figure before you use it.</li>
+      <li>The credential is a <strong>training attempt record</strong>, never a competency claim. That wording is what keeps the product safe and the team honest.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Third of three. The <em>Pit-Top Pitch Playbook</em> holds the answer bank and risk register; the
+      <em>Eleventh Day Pitch Script</em> holds the timed delivery. This one holds the ground under both.
+      Figures marked "verify first" are exactly that — the rest are sourced.</p>
+  </footer>
+</div>
